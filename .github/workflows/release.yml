@@ -1,0 +1,42 @@
+name: Release
+
+# Publish bombaclart.js when a GitHub Release is published.
+#
+# The first publish cannot use this workflow. npm trusted publishers only
+# exist after the package exists, and this repository has no NPM_TOKEN.
+# From a machine logged into npm as the package owner:
+#
+#   npm ci
+#   npm run build -w bombaclart.js
+#   npm publish --access public -w bombaclart.js
+#
+# Then on npmjs.com open bombaclart.js → Settings → Trusted Publisher and add:
+#   GitHub Actions
+#   repository: Hum2a/bombaclart.js
+#   workflow: release.yml
+#
+# Later releases: publish a GitHub Release. This job authenticates with OIDC
+# (id-token: write) and publishes with provenance. Do not add an npm token.
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          registry-url: https://registry.npmjs.org
+          cache: npm
+      - run: npm ci
+      - run: npm run build -w bombaclart.js
+      - run: npm publish --access public --provenance
+        working-directory: packages/bombaclart

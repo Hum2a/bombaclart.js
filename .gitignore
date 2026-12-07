@@ -1,0 +1,12 @@
+node_modules
+dist
+coverage
+.DS_Store
+*.log
+.wrangler
+docs/dist
+docs/.wrangler
+*.tsbuildinfo
+.vite
+*.tgz
+.playwright-mcp

@@ -1,0 +1,24 @@
+{
+  "name": "bombaclart-workspace",
+  "private": true,
+  "version": "0.0.0",
+  "description": "bombaclart.js and the documentation site.",
+  "workspaces": [
+    "packages/bombaclart",
+    "docs"
+  ],
+  "scripts": {
+    "build": "npm run build -w bombaclart.js",
+    "test": "npm run test -w bombaclart.js",
+    "lint": "npm run lint -w bombaclart.js && npm run lint -w @bombaclart/docs",
+    "typecheck": "npm run typecheck -w bombaclart.js && npm run typecheck -w @bombaclart/docs",
+    "format:check": "prettier --check .",
+    "format": "prettier --write .",
+    "docs:dev": "npm run dev -w @bombaclart/docs",
+    "docs:build": "npm run build -w @bombaclart/docs",
+    "docs:deploy": "npm run deploy -w @bombaclart/docs"
+  },
+  "devDependencies": {
+    "prettier": "^3.4.2"
+  }
+}
