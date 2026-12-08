@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { Link, NavLink, useNavigate } from "react-router";
-import { BookOpen, Menu, Moon, Sun, Terminal, Volume2 } from "lucide-react";
+import { BookOpen, Menu, Moon, Package, Sun, Terminal, Volume2 } from "lucide-react";
 import { useTheme } from "next-themes";
 import { docLinks } from "@/content/nav";
 import { CommandPalette, type CommandItem } from "@/components/command-palette";
@@ -154,6 +154,12 @@ export function SiteHeader() {
               <DropdownMenuItem onSelect={() => setTheme("system")}>System</DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
+          <Button variant="outline" size="sm" className="hidden sm:inline-flex" asChild>
+            <a href="https://www.npmjs.com/package/bombaclart.js">
+              <Package data-icon="inline-start" />
+              npm
+            </a>
+          </Button>
           <Button variant="outline" size="sm" className="hidden sm:inline-flex" asChild>
             <a href="https://github.com/Hum2a/bombaclart.js">
               <Terminal data-icon="inline-start" />

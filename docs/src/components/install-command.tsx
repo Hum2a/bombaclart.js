@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 
 /** Install field patterned on Preline's input-with-trailing-button. */
-export function InstallCommand({ command = "npm install bombaclart.js" }: { command?: string }) {
+export function InstallCommand({ command = "npm i bombaclart.js" }: { command?: string }) {
   const [copied, setCopied] = useState(false);
   return (
     <form

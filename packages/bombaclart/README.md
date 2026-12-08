@@ -1,6 +1,7 @@
 # bombaclart.js
 
 [![npm](https://img.shields.io/npm/v/bombaclart.js)](https://www.npmjs.com/package/bombaclart.js)
+[![downloads](https://img.shields.io/npm/dm/bombaclart.js)](https://www.npmjs.com/package/bombaclart.js)
 [![license](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
 [![CI](https://github.com/Hum2a/bombaclart.js/actions/workflows/ci.yml/badge.svg)](https://github.com/Hum2a/bombaclart.js/actions/workflows/ci.yml)
 
@@ -8,13 +9,13 @@ Eighteen bombaclart noises, as a typed sound library. Zero runtime dependencies.
 
 The clips are original [Kokoro-82M](https://github.com/hexgrad/kokoro) speech (Apache-2.0), loudness-normalised and shipped under the MIT licence. Nothing here is a ripped meme. See [CREDITS.md](./CREDITS.md).
 
-Docs and a playable soundboard: [bombaclart.humza.website](https://bombaclart.humza.website).
-
 ## Install
 
 ```bash
-npm install bombaclart.js
+npm i bombaclart.js
 ```
+
+[npmjs.com/package/bombaclart.js](https://www.npmjs.com/package/bombaclart.js) · docs and a playable soundboard at [bombaclart.humza.website](https://bombaclart.humza.website).
 
 Node 18 or newer. React is an optional peer, and only if you import `bombaclart.js/react`.
 
@@ -140,14 +141,4 @@ Speech from Kokoro-82M, then mastered in this repo (`packages/bombaclart/tools/`
 
 ## Publishing
 
-The package is not on npm until the first publish, and that first publish has to be done by hand. Trusted publishing only works after the package exists, and this repo has no npm token.
-
-From a machine logged in as the npm owner:
-
-```bash
-npm ci
-npm run build -w bombaclart.js
-npm publish --access public -w bombaclart.js
-```
-
-Then on npmjs.com, open `bombaclart.js` → Settings → Trusted Publisher and add GitHub Actions for `Hum2a/bombaclart.js`, workflow `release.yml`. After that, publishing a GitHub Release runs `.github/workflows/release.yml`, which calls `npm publish --provenance` with OIDC (`id-token: write`). No `NPM_TOKEN`.
+[`bombaclart.js`](https://www.npmjs.com/package/bombaclart.js) is on npm. Publishing a GitHub Release runs `.github/workflows/release.yml`, which calls `npm publish --provenance` with OIDC (`id-token: write`). No `NPM_TOKEN`.

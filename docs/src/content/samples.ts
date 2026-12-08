@@ -1,5 +1,5 @@
 export const samples = {
-  install: "npm install bombaclart.js",
+  install: "npm i bombaclart.js",
   browser: `import { play } from "bombaclart.js";
 
 document.querySelector("#go")?.addEventListener("click", () => {
