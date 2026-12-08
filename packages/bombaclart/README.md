@@ -42,7 +42,7 @@ await handle.finished;
 
 ## Node
 
-The same `play()` talks to the OS player: `afplay` on macOS, a PowerShell `MediaPlayer` on Windows, and on Linux `ffplay`, then `mpg123` for mp3 or `paplay`. `aplay` only reads WAV, so it is not used. If none of the supported players exist it throws `BombaclartError` with code `NO_PLAYER` and the file path, instead of crashing the process.
+The same `play()` talks to the OS player: `afplay` on macOS, a PowerShell `MediaPlayer` on Windows, and on Linux `ffplay`, then `mpg123` for mp3 or `paplay`. Ogg on macOS and Windows uses `ffplay`, because those OS players do not decode it. `aplay` only reads WAV, so it is not used. If none of the supported players exist it throws `BombaclartError` with code `NO_PLAYER` and the file path, instead of crashing the process.
 
 ```ts
 import { play, soundPath } from "bombaclart.js";

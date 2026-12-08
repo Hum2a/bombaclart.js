@@ -103,6 +103,35 @@ describe("browser playback", () => {
     expect(audio.instances[0]?.paused).toBe(true);
   });
 
+  it("does not start an already-aborted signal", async () => {
+    const audio = installAudio();
+    restore = audio.restore;
+    const controller = new AbortController();
+    controller.abort();
+    const playback = await play("classic", { signal: controller.signal });
+    expect(audio.instances[0]?.playCount).toBe(0);
+    await playback.finished;
+  });
+
+  it("resolves when playback is stopped while play() is still pending", async () => {
+    let rejectPlay: (error: Error) => void = () => {};
+    const audio = installAudio(
+      () =>
+        new Promise<void>((_resolve, reject) => {
+          rejectPlay = reject;
+        }),
+    );
+    restore = audio.restore;
+    const controller = new AbortController();
+    const pending = play("classic", { signal: controller.signal });
+    controller.abort();
+    rejectPlay(new DOMException("The operation was aborted.", "AbortError"));
+    const playback = await pending;
+    expect(playback.id).toBe("classic");
+    expect(audio.instances[0]?.paused).toBe(true);
+    await playback.finished;
+  });
+
   it("surfaces a blocked play() call", async () => {
     const audio = installAudio(() => Promise.reject(new Error("not allowed")));
     restore = audio.restore;

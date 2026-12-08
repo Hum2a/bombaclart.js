@@ -148,7 +148,7 @@ export function HomePage() {
           className="text-sm text-muted-foreground underline-offset-4 hover:underline"
           onClick={() => setKeysOn((value) => !value)}
         >
-          {keysOn ? "Turn off number keys" : "Turn on number keys"}
+          Number keys
         </button>
       </div>
       <Soundboard />

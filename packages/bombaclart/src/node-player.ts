@@ -34,6 +34,9 @@ export function resolvePlayer(
   exists: (command: string) => boolean = commandExists,
   format: "mp3" | "ogg" = "mp3",
 ): string | null {
+  if (format === "ogg" && (platform === "darwin" || platform === "win32")) {
+    return exists("ffplay") ? "ffplay" : null;
+  }
   if (platform === "darwin") return exists("afplay") ? "afplay" : null;
   if (platform === "win32") return exists("powershell") ? "powershell" : null;
   const order =
@@ -210,18 +213,16 @@ export function startNodePlayback(input: NodePlaybackInput): Playback {
       child = null;
       rejectOnce(error);
     });
-    child.once("close", (code) => {
+    child.once("close", (code, signal) => {
       child = null;
       if (stopped) {
         resolveOnce();
         return;
       }
       if (code !== 0) {
+        const detail = signal ? `signal ${signal}` : `code ${code}`;
         rejectOnce(
-          new BombaclartError(
-            `${player} exited with code ${code}. The clip is at ${file}.`,
-            "PLAYBACK_FAILED",
-          ),
+          new BombaclartError(`${player} exited with ${detail}. The clip is at ${file}.`, "PLAYBACK_FAILED"),
         );
         return;
       }

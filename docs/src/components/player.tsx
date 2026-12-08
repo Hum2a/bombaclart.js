@@ -20,11 +20,14 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
   const [analyser, setAnalyser] = useState<AnalyserNode | null>(null);
   const contextRef = useRef<AudioContext | null>(null);
   const sourceRef = useRef<MediaElementAudioSourceNode | null>(null);
+  const request = useRef(0);
   const api = useBombaclart({ volume });
 
   const play = async (id?: SoundId, options?: PlayOptions) => {
+    const mine = ++request.current;
     try {
       const playback = await api.play(id, options);
+      if (mine !== request.current) return playback;
       const element = playback.element;
       if (!element) return playback;
       try {
@@ -32,6 +35,10 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
         const ctx = contextRef.current ?? new AudioContext();
         contextRef.current = ctx;
         await ctx.resume();
+        if (mine !== request.current) {
+          playback.stop();
+          return playback;
+        }
         const source = ctx.createMediaElementSource(element);
         sourceRef.current = source;
         const node = ctx.createAnalyser();
@@ -39,11 +46,12 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
         source.connect(node);
         node.connect(ctx.destination);
         setAnalyser(node);
-        void playback.finished.finally(() => {
+        const cleanup = () => {
           source.disconnect();
           if (sourceRef.current === source) sourceRef.current = null;
           setAnalyser((current) => (current === node ? null : current));
-        });
+        };
+        void playback.finished.then(cleanup, cleanup);
       } catch (error) {
         playback.stop();
         throw error;
@@ -62,7 +70,10 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
     volume,
     setVolume,
     play,
-    stop: api.stop,
+    stop: () => {
+      request.current += 1;
+      api.stop();
+    },
   };
 
   return (

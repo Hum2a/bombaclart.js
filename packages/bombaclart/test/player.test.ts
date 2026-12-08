@@ -20,7 +20,7 @@ function fakeChild(closeWith: number | null, autoClose = true): ChildProcess {
     queueMicrotask(() => child.emit("close", closeWith, "SIGTERM"));
     return true;
   };
-  if (autoClose) queueMicrotask(() => child.emit("close", closeWith));
+  if (autoClose) queueMicrotask(() => child.emit("close", closeWith, closeWith === null ? "SIGTERM" : null));
   return child;
 }
 
@@ -28,7 +28,10 @@ describe("OS player selection", () => {
   it("prefers afplay, powershell, then ffplay", () => {
     const exists = (command: string) => ["afplay", "powershell", "ffplay", "aplay"].includes(command);
     expect(resolvePlayer("darwin", exists)).toBe("afplay");
+    expect(resolvePlayer("darwin", exists, "ogg")).toBe("ffplay");
+    expect(resolvePlayer("darwin", (command) => command === "afplay", "ogg")).toBeNull();
     expect(resolvePlayer("win32", exists)).toBe("powershell");
+    expect(resolvePlayer("win32", exists, "ogg")).toBe("ffplay");
     expect(resolvePlayer("linux", exists)).toBe("ffplay");
     expect(resolvePlayer("linux", () => false)).toBeNull();
   });
@@ -148,7 +151,7 @@ describe("node playback", () => {
       player: "ffplay",
       spawnImpl: () => fakeChild(null),
     });
-    await expect(killed.finished).rejects.toMatchObject({ code: "PLAYBACK_FAILED" });
+    await expect(killed.finished).rejects.toThrow(/signal SIGTERM/);
   });
 
   it("throws when no player exists", () => {

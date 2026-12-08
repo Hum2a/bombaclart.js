@@ -87,4 +87,62 @@ describe("useBombaclart", () => {
     act(() => FakeAudio.instances[0]?.emit("ended"));
     await waitFor(() => expect(result.current.active).toBeNull());
   });
+
+  it("stops a clip that resolves after a newer play, stop, or unmount", async () => {
+    const releases: Array<() => void> = [];
+    class SlowAudio extends FakeAudio {
+      override play() {
+        this.paused = false;
+        return new Promise<void>((resolve) => {
+          releases.push(() => resolve());
+        });
+      }
+    }
+    const host = globalThis as { window: { Audio?: unknown }; Audio?: unknown };
+    host.Audio = SlowAudio;
+    host.window.Audio = SlowAudio;
+
+    const first = renderHook(() => useBombaclart());
+    let pending!: Promise<unknown>;
+    act(() => {
+      pending = first.result.current.play("claat");
+    });
+    act(() => {
+      pending = first.result.current.play("echo");
+    });
+    await act(async () => {
+      releases[0]?.();
+      await Promise.resolve();
+    });
+    expect(SlowAudio.instances[0]?.paused).toBe(true);
+    await act(async () => {
+      releases[1]?.();
+      await pending;
+    });
+    expect(first.result.current.active).toBe("echo");
+    first.unmount();
+
+    const second = renderHook(() => useBombaclart());
+    act(() => {
+      pending = second.result.current.play("deep");
+    });
+    act(() => second.result.current.stop());
+    await act(async () => {
+      releases.at(-1)?.();
+      await pending;
+    });
+    expect(SlowAudio.instances.at(-1)?.paused).toBe(true);
+    expect(second.result.current.active).toBeNull();
+
+    const third = renderHook(() => useBombaclart());
+    act(() => {
+      pending = third.result.current.play("shout");
+    });
+    third.unmount();
+    await act(async () => {
+      releases.at(-1)?.();
+      await pending;
+    });
+    expect(SlowAudio.instances.at(-1)?.paused).toBe(true);
+  });
 });
