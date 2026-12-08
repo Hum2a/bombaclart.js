@@ -5,10 +5,12 @@
   "type": "module",
   "scripts": {
     "dev": "vite --host 0.0.0.0",
+    "prebuild": "npm run build -w bombaclart.js",
     "build": "tsc -b && vite build",
     "lint": "oxlint",
     "preview": "vite preview --host 0.0.0.0",
     "deploy": "wrangler deploy",
+    "pretypecheck": "npm run build -w bombaclart.js",
     "typecheck": "tsc -b --pretty false"
   },
   "dependencies": {
