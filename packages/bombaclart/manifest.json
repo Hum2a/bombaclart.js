@@ -1,0 +1,191 @@
+{
+  "name": "bombaclart.js sounds",
+  "license": "MIT",
+  "format": {
+    "mp3": "mono 44.1kHz 96kbps CBR",
+    "ogg": "mono 44.1kHz Vorbis q3"
+  },
+  "loudnessTarget": "-16 LUFS integrated, <= -1 dBTP",
+  "sounds": [
+    {
+      "id": "classic",
+      "file": "sounds/classic.mp3",
+      "ogg": "sounds/classic.ogg",
+      "durationMs": 842,
+      "description": "The standard bombaclart. Clean, punchy, everyday use.",
+      "voice": "am_puck",
+      "loudnessLUFS": -16.0,
+      "truePeakDb": -1.9
+    },
+    {
+      "id": "classic-uk",
+      "file": "sounds/classic-uk.mp3",
+      "ogg": "sounds/classic-uk.ogg",
+      "durationMs": 1202,
+      "description": "\"Bumbo-claat\" style read with an English (UK) voice.",
+      "voice": "bm_fable",
+      "loudnessLUFS": -16.0,
+      "truePeakDb": -2.0
+    },
+    {
+      "id": "casual",
+      "file": "sounds/casual.mp3",
+      "ogg": "sounds/casual.ogg",
+      "durationMs": 1050,
+      "description": "Laid-back, conversational bombaclart.",
+      "voice": "am_michael",
+      "loudnessLUFS": -16.0,
+      "truePeakDb": -1.5
+    },
+    {
+      "id": "hype",
+      "file": "sounds/hype.mp3",
+      "ogg": "sounds/hype.ogg",
+      "durationMs": 918,
+      "description": "Brighter, higher-energy delivery.",
+      "voice": "am_eric",
+      "loudnessLUFS": -16.0,
+      "truePeakDb": -3.5
+    },
+    {
+      "id": "mate",
+      "file": "sounds/mate.mp3",
+      "ogg": "sounds/mate.ogg",
+      "durationMs": 1158,
+      "description": "Another voice, slightly drawn out \"clarts\".",
+      "voice": "am_liam",
+      "loudnessLUFS": -16.0,
+      "truePeakDb": -2.4
+    },
+    {
+      "id": "claat",
+      "file": "sounds/claat.mp3",
+      "ogg": "sounds/claat.ogg",
+      "durationMs": 1120,
+      "description": "\"Bomba-claat\" with the short Caribbean-style \"claat\" vowel.",
+      "voice": "bm_daniel",
+      "loudnessLUFS": -16.0,
+      "truePeakDb": -1.0
+    },
+    {
+      "id": "question",
+      "file": "sounds/question.mp3",
+      "ogg": "sounds/question.ogg",
+      "durationMs": 857,
+      "description": "Rising, disbelieving \"bombaclart?\"",
+      "voice": "am_puck",
+      "loudnessLUFS": -16.0,
+      "truePeakDb": -2.6
+    },
+    {
+      "id": "disbelief",
+      "file": "sounds/disbelief.mp3",
+      "ogg": "sounds/disbelief.ogg",
+      "durationMs": 1024,
+      "description": "Slower \"...bombaclart?\" of utter disbelief.",
+      "voice": "am_michael",
+      "loudnessLUFS": -16.0,
+      "truePeakDb": -1.0
+    },
+    {
+      "id": "long",
+      "file": "sounds/long.mp3",
+      "ogg": "sounds/long.ogg",
+      "durationMs": 2140,
+      "description": "BOMBACLAAAART: long, stretched out.",
+      "voice": "am_michael",
+      "loudnessLUFS": -16.0,
+      "truePeakDb": -2.6
+    },
+    {
+      "id": "shout",
+      "file": "sounds/shout.mp3",
+      "ogg": "sounds/shout.ogg",
+      "durationMs": 1158,
+      "description": "Shouted, compressed and a bit crunchy.",
+      "voice": "am_liam",
+      "loudnessLUFS": -16.0,
+      "truePeakDb": -4.3
+    },
+    {
+      "id": "whisper",
+      "file": "sounds/whisper.mp3",
+      "ogg": "sounds/whisper.ogg",
+      "durationMs": 1077,
+      "description": "Whispered, breathy bombaclart (for discreet emergencies).",
+      "voice": "am_michael",
+      "loudnessLUFS": -16.0,
+      "truePeakDb": -2.7
+    },
+    {
+      "id": "double",
+      "file": "sounds/double.mp3",
+      "ogg": "sounds/double.ogg",
+      "durationMs": 1030,
+      "description": "Fast double: \"bomba-bombaclart!\"",
+      "voice": "am_puck",
+      "loudnessLUFS": -16.0,
+      "truePeakDb": -1.8
+    },
+    {
+      "id": "double-slow",
+      "file": "sounds/double-slow.mp3",
+      "ogg": "sounds/double-slow.ogg",
+      "durationMs": 1305,
+      "description": "Measured double: \"bomba... bombaclart\".",
+      "voice": "am_michael",
+      "loudnessLUFS": -16.0,
+      "truePeakDb": -1.2
+    },
+    {
+      "id": "ras",
+      "file": "sounds/ras.mp3",
+      "ogg": "sounds/ras.ogg",
+      "durationMs": 1447,
+      "description": "\"Ras bombaclart!\"",
+      "voice": "am_liam",
+      "loudnessLUFS": -16.0,
+      "truePeakDb": -1.2
+    },
+    {
+      "id": "deep",
+      "file": "sounds/deep.mp3",
+      "ogg": "sounds/deep.ogg",
+      "durationMs": 1055,
+      "description": "Deep, pitched-down bass voice.",
+      "voice": "am_onyx",
+      "loudnessLUFS": -16.0,
+      "truePeakDb": -2.3
+    },
+    {
+      "id": "chipmunk",
+      "file": "sounds/chipmunk.mp3",
+      "ogg": "sounds/chipmunk.ogg",
+      "durationMs": 842,
+      "description": "Chipmunk: pitched way up.",
+      "voice": "am_puck",
+      "loudnessLUFS": -16.0,
+      "truePeakDb": -1.8
+    },
+    {
+      "id": "echo",
+      "file": "sounds/echo.mp3",
+      "ogg": "sounds/echo.ogg",
+      "durationMs": 2605,
+      "description": "Stadium announcer: big reverb and echo tail.",
+      "voice": "am_michael",
+      "loudnessLUFS": -16.0,
+      "truePeakDb": -1.6
+    },
+    {
+      "id": "airhorn",
+      "file": "sounds/airhorn.mp3",
+      "ogg": "sounds/airhorn.ogg",
+      "durationMs": 2102,
+      "description": "Synthesized airhorn blasts followed by a bombaclart.",
+      "voice": "am_puck",
+      "loudnessLUFS": -16.0,
+      "truePeakDb": -2.0
+    }
+  ]
+}
