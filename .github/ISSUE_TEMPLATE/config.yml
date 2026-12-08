@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Docs and soundboard
+    url: https://bombaclart.humza.website
+    about: Play the clips and read the API before opening an issue.
+  - name: Security report
+    url: https://github.com/Hum2a/bombaclart.js/security/advisories/new
+    about: Report a vulnerability in private. Do not file a public issue.

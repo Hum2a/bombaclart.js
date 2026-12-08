@@ -12,7 +12,7 @@ const items = [
   },
   {
     q: "Does playbackRate always work?",
-    a: "In the browser, on macOS afplay, on ffplay, and in the PowerShell player, yes (ffplay chains atempo filters outside 0.5–2). mpg123, paplay, and aplay ignore rate and still play the file.",
+    a: "In the browser, on macOS afplay, on ffplay, and in the PowerShell player, yes (ffplay chains atempo filters outside 0.5–2). mpg123 and paplay ignore playbackRate and still play the file. aplay is not used: it only reads WAV.",
   },
   {
     q: "Can I ship this in a real app?",
@@ -20,7 +20,7 @@ const items = [
   },
   {
     q: "How do I publish a new version?",
-    a: "The first npm publish has to be done by a maintainer with npm login, because trusted publishing can only be attached to a package that exists. After that, a GitHub Release runs the release workflow with OIDC and npm publish --provenance. There is no long-lived token in the repo.",
+    a: "1.0.0 is already on npm, published by hand. A GitHub Release runs .github/workflows/release.yml with OIDC and npm publish --provenance, but trusted publishing is not attached yet, so that job fails until a maintainer adds it (GitHub Actions, repository Hum2a/bombaclart.js, workflow release.yml, direct npm publish allowed, no environment name). There is still no npm token in the repo.",
   },
   {
     q: "Why are there two bins?",

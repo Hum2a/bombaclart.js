@@ -1,0 +1,38 @@
+name: Feature
+description: An API, CLI, or docs change that is not a new clip.
+title: "feat: "
+labels:
+  - enhancement
+body:
+  - type: markdown
+    attributes:
+      value: |
+        New deliveries of the word have their own form. This one is for everything else.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is missing
+      description: The call site or the page that does not do the thing.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What you want the API to do
+      description: A sketch is useful. Names that match play(), chaos(), and the existing options are easier to land.
+    validations:
+      required: true
+  - type: dropdown
+    id: surface
+    attributes:
+      label: Where it lives
+      multiple: true
+      options:
+        - play() and the browser
+        - Node player
+        - CLI
+        - React hook
+        - Docs site
+        - Repository docs
+    validations:
+      required: true
