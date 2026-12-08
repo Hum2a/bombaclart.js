@@ -41,18 +41,27 @@ npm workspaces monorepo (`package.json` name `bombaclart-workspace`, private). T
   - `{ "value": "0", "label": "runtime dependencies" }`
   - `{ "value": "1.0.0", "label": "on npm" }`
   - `{ "value": "Node 18+", "label": "engines field" }`
-- **`problem`:** A bombaclart sting is the kind of thing people paste in from a ripped meme: no types, no licence, and a file that may not survive a bundler. That is a bad dependency for a button, an error hook, or a CLI joke.\n\nHumza wanted the phrase as a small library he could actually ship: original audio, one typed `play()` call, and the same ids in the browser, in Node, and from `npx`.
+- **`problem`:** A bombaclart sting is the kind of thing people paste in from a ripped meme: no types, no licence, and a file that may not survive a bundler. That is a bad dependency for a button, an error hook, or a CLI joke.
+
+  Humza wanted the phrase as a small library he could actually ship: original audio, one typed `play()` call, and the same ids in the browser, in Node, and from `npx`.
 - **`sections`:**
   1. **title:** A typed clip, three runtimes
-     **body:** `play("classic")` is the whole API surface that matters. Omit the id and it picks at random. The handle can stop, loop, change rate, and resolve when playback ends. The browser build uses an audio element. Node shells out to `afplay`, Windows MediaPlayer, or Linux `ffplay` / `mpg123` / `paplay`, and throws `BombaclartError` with `NO_PLAYER` when none of those exist.\n\nEach file is a static `new URL(...)`, so Vite and webpack can bundle `soundUrl()` or `bombaclart.js/sounds/hype.mp3`. React is optional: `useBombaclart` from `bombaclart.js/react` stops playback on unmount.
+
+     **body:** `play("classic")` is the whole API surface that matters. Omit the id and it picks at random. The handle can stop, loop, change rate, and resolve when playback ends. The browser build uses an audio element. Node shells out to `afplay`, Windows MediaPlayer, or Linux `ffplay` / `mpg123` / `paplay`, and throws `BombaclartError` with `NO_PLAYER` when none of those exist.
+
+     Each file is a static `new URL(...)`, so Vite and webpack can bundle `soundUrl()` or `bombaclart.js/sounds/hype.mp3`. React is optional: `useBombaclart` from `bombaclart.js/react` stops playback on unmount.
      **image:** `/images/Bombaclart/hero.png`
      **imageAlt:** bombaclart.js docs homepage with the title, a play button, clip count 18, and zero runtime dependencies.
   2. **title:** Soundboard on the docs site
-     **body:** The docs are a Vite app on the Worker `bombaclart`, at bombaclart.humza.website. The home page is a soundboard of every clip: duration, description, copy, and a volume slider. Keys 1–9 play the first nine when shortcuts are on.\n\nGetting started, CLI, React, frameworks, FAQ, and credits sit beside that board. The package homepage field points at this origin.
+     **body:** The docs are a Vite app on the Worker `bombaclart`, at bombaclart.humza.website. The home page is a soundboard of every clip: duration, description, copy, and a volume slider. Keys 1–9 play the first nine when shortcuts are on.
+
+     Getting started, CLI, React, frameworks, FAQ, and credits sit beside that board. The package homepage field points at this origin.
      **image:** `/images/Bombaclart/detail.png`
      **imageAlt:** Soundboard grid of bombaclart clips, including classic, hype, whisper, echo, and airhorn, with durations and copy buttons.
   3. **title:** API reference
-     **body:** The API page lists `play`, `chaos`, `bombaclartOnError`, `list` / `get` / `sounds`, and the path helpers. `chaos` runs a short burst of random clips. `bombaclartOnError` plays `disbelief` on the next uncaught error and, in Node, still lets the process exit with code 1.\n\nOptions are narrow on purpose: volume 0–1, playback rate 0.25–4, loop as a boolean or a count, and `mp3` or `ogg`.
+     **body:** The API page lists `play`, `chaos`, `bombaclartOnError`, `list` / `get` / `sounds`, and the path helpers. `chaos` runs a short burst of random clips. `bombaclartOnError` plays `disbelief` on the next uncaught error and, in Node, still lets the process exit with code 1.
+
+     Options are narrow on purpose: volume 0–1, playback rate 0.25–4, loop as a boolean or a count, and `mp3` or `ogg`.
      **image:** `/images/Bombaclart/api.png`
      **imageAlt:** API reference page with a table of bombaclart.js exports and a short options section.
 - **`decisions`:**
