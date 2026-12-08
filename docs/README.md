@@ -10,4 +10,6 @@ npm run docs:build    # docs/dist
 npm run docs:deploy   # wrangler deploy of docs/dist
 ```
 
-Run `docs:build` before `docs:deploy`. Deploy uploads whatever is already in `docs/dist`. `docs:deploy` needs `wrangler login` on a machine that can attach the custom domain `bombaclart.humza.website`. This repository does not deploy from CI.
+Run `docs:build` before `docs:deploy`. Deploy uploads whatever is already in `docs/dist`. `docs:deploy` needs `wrangler login` on a machine that can attach the custom domain `bombaclart.humza.website`.
+
+Pushes to `main` also deploy automatically via `.github/workflows/deploy.yml`, once `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` are set in the repo's GitHub Actions secrets.
