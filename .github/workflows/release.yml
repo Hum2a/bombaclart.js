@@ -39,5 +39,16 @@ jobs:
       - run: npm run lint
       - run: npm test
       - run: npm run typecheck
-      - run: npm publish --access public --provenance
+      # A GitHub Release for a version that is already on npm should not fail the job.
+      - name: Publish to npm when this version is new
         working-directory: packages/bombaclart
+        shell: bash
+        run: |
+          set -euo pipefail
+          version="$(node -p "require('./package.json').version")"
+          published="$(npm view "bombaclart.js@${version}" version 2>/dev/null || true)"
+          if [ "$published" = "$version" ]; then
+            echo "bombaclart.js@${version} is already on npm. Skipping publish."
+            exit 0
+          fi
+          npm publish --access public --provenance
