@@ -82,13 +82,13 @@ export function HomePage() {
         <Spotlight className="top-0 -left-24 opacity-40 md:-top-20 md:left-0" fill="var(--primary)" />
         <Meteors number={10} />
         <div className="relative mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 pt-12 pb-6 sm:pt-16">
-          <OriginStatus>18 clips · zero runtime dependencies</OriginStatus>
+          <OriginStatus>30 clips · zero runtime dependencies</OriginStatus>
           <div className="flex flex-col gap-3">
             <h1 className="max-w-4xl font-heading text-5xl leading-[0.95] tracking-tight sm:text-7xl">
               bombaclart<span className="text-primary">.js</span>
             </h1>
             <TextGenerateEffect
-              words="Eighteen ways to say it, typed and ready for the browser, Node, and the terminal."
+              words="Thirty ways to say it, typed and ready for the browser, Node, and the terminal."
               className="max-w-2xl text-xl font-normal text-muted-foreground sm:text-2xl"
             />
             <AnimatedShinyText className="max-w-xl text-sm">
