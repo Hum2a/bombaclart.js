@@ -7,7 +7,7 @@ export function RuntimeTimeline() {
     },
     {
       title: "Node",
-      body: "The same call shells out to afplay, PowerShell, ffplay, mpg123, paplay, or aplay. Missing players throw a BombaclartError.",
+      body: "The same call shells out to afplay, PowerShell, ffplay, mpg123, or paplay. Ogg on macOS and Windows needs ffplay. If none of those exist, play() throws BombaclartError with code NO_PLAYER.",
     },
     {
       title: "Terminal",

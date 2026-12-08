@@ -2,21 +2,18 @@ name: Release
 
 # Publish bombaclart.js when a GitHub Release is published.
 #
-# The first publish cannot use this workflow. npm trusted publishers only
-# exist after the package exists, and this repository has no NPM_TOKEN.
-# From a machine logged into npm as the package owner:
+# 1.0.0 was published by hand on 2026-12-08. Trusted publishing is not
+# configured yet, so the next release fails at `npm publish` until it is.
+# On npmjs.com open bombaclart.js → Settings → Trusted Publisher → GitHub Actions:
+#   Organization or user: Hum2a
+#   Repository: bombaclart.js
+#   Workflow filename: release.yml
+#   Environment name: (leave empty; this job sets none)
+#   Allowed actions: direct `npm publish` (this file does not call `npm stage publish`)
 #
-#   npm ci
-#   npm run build -w bombaclart.js
-#   npm publish --access public -w bombaclart.js
-#
-# Then on npmjs.com open bombaclart.js → Settings → Trusted Publisher and add:
-#   GitHub Actions
-#   repository: Hum2a/bombaclart.js
-#   workflow: release.yml
-#
-# Later releases: publish a GitHub Release. This job authenticates with OIDC
-# (id-token: write) and publishes with provenance. Do not add an npm token.
+# This job authenticates with OIDC (id-token: write) and publishes with
+# provenance. Do not add an NPM_TOKEN. The full sequence, including the
+# version bump this workflow does not do for you, is docs/RELEASING.md.
 
 on:
   release:

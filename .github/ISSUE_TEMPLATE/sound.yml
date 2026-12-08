@@ -1,0 +1,43 @@
+name: New sound
+description: Ask for another delivery. The clips are synthetic. Do not attach a recording of a person.
+title: "sound: "
+labels:
+  - sound
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Every clip in this package is original Kokoro speech or a synthesised effect, then mastered. A request is a description of a delivery, not an audio file to copy. Read CREDITS.md before you file this.
+
+        1.0.0 on npm has eighteen clips. The repository has thirty. Check the sound table in the README so this is not one of them already.
+  - type: input
+    id: id
+    attributes:
+      label: Suggested id
+      description: Lowercase, letters and hyphens. It becomes a SoundId.
+      placeholder: gravelly
+    validations:
+      required: true
+  - type: textarea
+    id: delivery
+    attributes:
+      label: What it should sound like
+      description: Voice, pace, pitch, and the shape of the word. Not a link to a ripped meme.
+      placeholder: Quiet, close, British, a bit unsure at the end.
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why the current thirty do not cover it
+    validations:
+      required: true
+  - type: checkboxes
+    id: terms
+    attributes:
+      label: Before you submit
+      options:
+        - label: I am not asking you to clone a real person's voice or to ship audio I downloaded.
+          required: true
+        - label: I know the word is an expletive, and this clip would still be MIT like the others.
+          required: true

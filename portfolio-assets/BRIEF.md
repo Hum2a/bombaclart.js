@@ -6,7 +6,7 @@ Facts below were taken from this repository (npm workspaces `packages/bombaclart
 
 - **Working title:** bombaclart.js
 - **`id`:** `bombaclart`
-- **One-line description:** Eighteen original bombaclart clips, typed for the browser, Node, and the terminal. (79 characters)
+- **One-line description:** Thirty original bombaclart clips, typed for the browser, Node, and the terminal. (80 characters)
 - **Categories:** `["library", "website"]` — the published package is the product; the docs site is a public website with a playable soundboard.
 - **Suggested `dateAdded`:** `2026-12-08` (npm `1.0.0` publish time `2026-12-08T01:17:58.238Z`, from `npm view bombaclart.js time`).
 - **Suggested `dateUpdated`:** `2026-12-08` (same publish; git history on `main` also lands that day). The first commit is `2026-12-07`.
@@ -26,24 +26,25 @@ npm workspaces monorepo (`package.json` name `bombaclart-workspace`, private). T
 
 - **Library** — `packages/bombaclart` (`bombaclart.js` `1.0.0`). TypeScript (`typescript` `^5.7.2`), built with tsup `^8.3.5` to ESM and CJS, plus a browser build. Entry `packages/bombaclart/src/index.ts`. Exports `.` and `./react` (`packages/bombaclart/src/react.tsx`, `"use client"`). CLI bins `bombaclart` and `bombaclart.js` (`packages/bombaclart/src/cli.ts`). `engines.node`: `>=18`. **Zero runtime dependencies.** React `>=18` is an optional peer (dev uses React `^19.0.0`). MIT licence.
 - **Docs site** — `docs` (`@bombaclart/docs`, private). Vite `^8.4.0` + React `^19.3.1` + TypeScript `~5.9.3`. React Router `^8.5.3`. Tailwind CSS `^4.3.5` via `@tailwindcss/vite`. shadcn `^4.24.1`, Radix, Motion, Sonner, Shiki. Entry `docs/src/main.tsx`. Deploy script `wrangler deploy` (`wrangler` `^4.171.1`). Cloudflare Worker static assets, SPA fallback, `compatibility_date` `2026-12-07`, observability enabled. Custom domain route above.
-- **Audio:** 18 clips, MP3 and Ogg, generated from Kokoro-82M speech and mastered in `packages/bombaclart/tools/` (Python). Manifest `packages/bombaclart/manifest.json`. Mono, 44.1 kHz, about −16 LUFS.
+- **Audio:** 30 clips, MP3 and Ogg, generated from Kokoro-82M speech and mastered in `packages/bombaclart/tools/` (Python). Manifest `packages/bombaclart/manifest.json`. Mono, 44.1 kHz, about −16 LUFS. npm `1.0.0` still ships the first 18 (`classic` through `airhorn`). The other 12 are on `main` and are not in that tarball.
 - **Data / auth / payments / email / product analytics:** none.
 - **Testing:** Vitest `^2.1.8`, happy-dom, Testing Library (`packages/bombaclart`). Docs lint is oxlint. Prettier `^3.4.2` at the workspace root. ESLint 9 on the library.
 - **CI:** GitHub Actions `.github/workflows/ci.yml` — library job on Node 18 and 20; a check job on Node 22 runs lint, typecheck, test, library build, docs build, and `npm pack --dry-run`. `.github/workflows/release.yml` publishes on a GitHub Release with npm trusted publishing (OIDC, `npm@^11.5.1`, `npm publish --provenance`). No `NPM_TOKEN` in the workflow.
 
 ## 4. Case-study narrative (portfolio-ready)
 
-- **`claim`:** Eighteen original bombaclart clips, typed for the browser, Node, and the terminal.
+- **`claim`:** Thirty original bombaclart clips, typed for the browser, Node, and the terminal.
 - **`role`:** Sole author — sound library, CLI, React hook, docs site, and Cloudflare deploy.
 - **`timeline`:** Shipped December 2026 · live at bombaclart.humza.website · npm 1.0.0
 - **`metrics`:**
-  - `{ "value": "18", "label": "original clips" }`
+  - `{ "value": "30", "label": "original clips" }`
   - `{ "value": "0", "label": "runtime dependencies" }`
   - `{ "value": "1.0.0", "label": "on npm" }`
   - `{ "value": "Node 18+", "label": "engines field" }`
 - **`problem`:** A bombaclart sting is the kind of thing people paste in from a ripped meme: no types, no licence, and a file that may not survive a bundler. That is a bad dependency for a button, an error hook, or a CLI joke.
 
   Humza wanted the phrase as a small library he could actually ship: original audio, one typed `play()` call, and the same ids in the browser, in Node, and from `npx`.
+
 - **`sections`:**
   1. **title:** A typed clip, three runtimes
 
@@ -51,13 +52,15 @@ npm workspaces monorepo (`package.json` name `bombaclart-workspace`, private). T
 
      Each file is a static `new URL(...)`, so Vite and webpack can bundle `soundUrl()` or `bombaclart.js/sounds/hype.mp3`. React is optional: `useBombaclart` from `bombaclart.js/react` stops playback on unmount.
      **image:** `/images/Bombaclart/hero.png`
-     **imageAlt:** bombaclart.js docs homepage with the title, a play button, clip count 18, and zero runtime dependencies.
+     **imageAlt:** bombaclart.js docs homepage with the title, a play button, clip count 18, and zero runtime dependencies. This PNG is the deployed site from 2026-12-08; the repository now counts 30.
+
   2. **title:** Soundboard on the docs site
      **body:** The docs are a Vite app on the Worker `bombaclart`, at bombaclart.humza.website. The home page is a soundboard of every clip: duration, description, copy, and a volume slider. Keys 1–9 play the first nine when shortcuts are on.
 
      Getting started, CLI, React, frameworks, FAQ, and credits sit beside that board. The package homepage field points at this origin.
      **image:** `/images/Bombaclart/detail.png`
      **imageAlt:** Soundboard grid of bombaclart clips, including classic, hype, whisper, echo, and airhorn, with durations and copy buttons.
+
   3. **title:** API reference
      **body:** The API page lists `play`, `chaos`, `bombaclartOnError`, `list` / `get` / `sounds`, and the path helpers. `chaos` runs a short burst of random clips. `bombaclartOnError` plays `disbelief` on the next uncaught error and, in Node, still lets the process exit with code 1.
 
@@ -73,11 +76,11 @@ npm workspaces monorepo (`package.json` name `bombaclart-workspace`, private). T
      **tradeoff:** They are synthetic reads, not a recorded voice. Loudness is normalised (about −16 LUFS) so a random pick does not jump in level.
   3. **choice:** MP3 and Ogg, both in the published `files` list
      **why:** MP3 is the practical default. Ogg covers players and bundlers that want Vorbis. `afplay` and the Windows player do not decode Ogg, so those paths use `ffplay`.
-     **tradeoff:** Eighteen clips times two formats increases package size versus a single encode.
+     **tradeoff:** Thirty clips times two formats increases package size versus a single encode. The published 1.0.0 tarball is still the first eighteen.
   4. **choice:** Docs as a separate workspace on a Cloudflare Worker
      **why:** The library stays free of React, Tailwind, and Vite. The site can play the real package (`docs` depends on `bombaclart.js`) and deploy with `wrangler deploy` to a custom domain.
      **tradeoff:** Two TypeScript projects and a docs prebuild that compiles the library first. The Worker is static assets plus SPA fallback, not a dynamic API.
-- **`outcome`:** `bombaclart.js@1.0.0` is on the public npm registry. The docs and soundboard are live at https://bombaclart.humza.website. GitHub Releases are set up to publish later versions with provenance. There is no hosted multiplayer board, no account system, and no separate HTTP API. The root README still tells a maintainer to do the first npm publish by hand; that step has already happened (see §11).
+- **`outcome`:** `bombaclart.js@1.0.0` is on the public npm registry (eighteen clips). The repository has thirty. The docs source matches the repository. https://bombaclart.humza.website still serves the eighteen-clip build until Deploy docs runs from current `main`. GitHub Releases are wired for later versions, and npm trusted publishing is not configured yet, so a release will not publish until that form is filled in (`docs/RELEASING.md`). There is no hosted multiplayer board, no account system, and no separate HTTP API.
 
 ## 5. Tech stack badges (for filtering)
 
@@ -99,12 +102,12 @@ npm workspaces monorepo (`package.json` name `bombaclart-workspace`, private). T
 
 Copy into the portfolio `public/` tree:
 
-| This repo | Portfolio path | `imageAlt` / note |
-| --- | --- | --- |
-| `portfolio-assets/logos/Bombaclart.svg` | `public/logos/Bombaclart.svg` | JSON `logo` is the filename only. Derived from the project favicon. Owned by the author. |
-| `portfolio-assets/images/Bombaclart/hero.png` | `public/images/Bombaclart/hero.png` | Docs homepage: title, play control, 18 clips, zero runtime dependencies. |
-| `portfolio-assets/images/Bombaclart/detail.png` | `public/images/Bombaclart/detail.png` | Soundboard grid of the clips. |
-| `portfolio-assets/images/Bombaclart/api.png` | `public/images/Bombaclart/api.png` | API reference table. |
+| This repo                                       | Portfolio path                        | `imageAlt` / note                                                                                                                        |
+| ----------------------------------------------- | ------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| `portfolio-assets/logos/Bombaclart.svg`         | `public/logos/Bombaclart.svg`         | JSON `logo` is the filename only. Derived from the project favicon. Owned by the author.                                                 |
+| `portfolio-assets/images/Bombaclart/hero.png`   | `public/images/Bombaclart/hero.png`   | Docs homepage as deployed that morning: title, play control, 18 clips, zero runtime dependencies. The repository homepage now counts 30. |
+| `portfolio-assets/images/Bombaclart/detail.png` | `public/images/Bombaclart/detail.png` | Soundboard grid of the clips.                                                                                                            |
+| `portfolio-assets/images/Bombaclart/api.png`    | `public/images/Bombaclart/api.png`    | API reference table.                                                                                                                     |
 
 Screenshots are real captures of https://bombaclart.humza.website on 2026-12-08, viewport 1440×900, light theme, taken with Playwright (`playwright-core` driving system Chrome). No third-party stock. Kokoro-82M (Apache-2.0) is credited in the product; these PNGs are screenshots of the docs UI, not redistributed model weights.
 
@@ -135,7 +138,7 @@ Sandbox quirks if embedded:
 {
   "id": "bombaclart",
   "name": "bombaclart.js",
-  "description": "Eighteen original bombaclart clips, typed for the browser, Node, and the terminal.",
+  "description": "Thirty original bombaclart clips, typed for the browser, Node, and the terminal.",
   "logo": "Bombaclart.svg",
   "gradient": "linear-gradient(135deg, #1c1914 0%, #3f4d1c 50%, #d6f25a 100%)",
   "route": "/bombaclart",
@@ -170,11 +173,11 @@ Sandbox quirks if embedded:
   "liveUrl": "https://bombaclart.humza.website",
   "repoUrl": "https://github.com/Hum2a/bombaclart.js",
   "caseStudy": {
-    "claim": "Eighteen original bombaclart clips, typed for the browser, Node, and the terminal.",
+    "claim": "Thirty original bombaclart clips, typed for the browser, Node, and the terminal.",
     "role": "Sole author — sound library, CLI, React hook, docs site, and Cloudflare deploy.",
     "timeline": "Shipped December 2026 · live at bombaclart.humza.website · npm 1.0.0",
     "metrics": [
-      { "value": "18", "label": "original clips" },
+      { "value": "30", "label": "original clips" },
       { "value": "0", "label": "runtime dependencies" },
       { "value": "1.0.0", "label": "on npm" },
       { "value": "Node 18+", "label": "engines field" }
@@ -185,7 +188,7 @@ Sandbox quirks if embedded:
         "title": "A typed clip, three runtimes",
         "body": "play(\"classic\") is the whole API surface that matters. Omit the id and it picks at random. The handle can stop, loop, change rate, and resolve when playback ends. The browser build uses an audio element. Node shells out to afplay, Windows MediaPlayer, or Linux ffplay / mpg123 / paplay, and throws BombaclartError with NO_PLAYER when none of those exist.\n\nEach file is a static new URL(...), so Vite and webpack can bundle soundUrl() or bombaclart.js/sounds/hype.mp3. React is optional: useBombaclart from bombaclart.js/react stops playback on unmount.",
         "image": "/images/Bombaclart/hero.png",
-        "imageAlt": "bombaclart.js docs homepage with the title, a play button, clip count 18, and zero runtime dependencies."
+        "imageAlt": "bombaclart.js docs homepage with the title, a play button, clip count 18, and zero runtime dependencies. This PNG is the deployed site from 2026-12-08; the repository now counts 30."
       },
       {
         "title": "Soundboard on the docs site",
@@ -214,7 +217,7 @@ Sandbox quirks if embedded:
       {
         "choice": "MP3 and Ogg, both in the published files list",
         "why": "MP3 is the practical default. Ogg covers players and bundlers that want Vorbis. afplay and the Windows player do not decode Ogg, so those paths use ffplay.",
-        "tradeoff": "Eighteen clips times two formats increases package size versus a single encode."
+        "tradeoff": "Thirty clips times two formats increases package size versus a single encode. npm 1.0.0 still contains the first eighteen."
       },
       {
         "choice": "Docs as a separate workspace on a Cloudflare Worker",
@@ -222,14 +225,14 @@ Sandbox quirks if embedded:
         "tradeoff": "Two TypeScript projects and a docs prebuild that compiles the library first. The Worker is static assets plus SPA fallback, not a dynamic API."
       }
     ],
-    "outcome": "bombaclart.js 1.0.0 is on the public npm registry. The docs and soundboard are live at https://bombaclart.humza.website. GitHub Releases are set up to publish later versions with provenance. There is no hosted multiplayer board, no account system, and no separate HTTP API."
+    "outcome": "bombaclart.js 1.0.0 is on the public npm registry and contains eighteen clips. The repository has thirty. The docs source matches the repository; bombaclart.humza.website still shows the eighteen-clip build until it is redeployed. GitHub Releases are set up to publish later versions with provenance, and trusted publishing is not configured yet. There is no hosted multiplayer board, no account system, and no separate HTTP API."
   }
 }
 ```
 
 ## 11. Open questions
 
-- The root `README.md` still says the package is not on npm and that the first publish must be done by hand. `npm view bombaclart.js` shows `1.0.0` (published 2026-12-08) and an earlier `0.0.0-stage` dist-tag created the same day. The brief treats `1.0.0` as the public version. Whether `0.0.0-stage` should be unpublished is a maintainer choice, not something this brief changes.
+- `npm view bombaclart.js` shows `latest` = `1.0.0` (published 2026-12-08T01:17:58Z) with eighteen clips. `0.0.0-stage` is still installable and is not a current dist-tag. Whether to deprecate it is a maintainer choice. Trusted publishing is not configured, so the next GitHub Release will not publish until the form in `docs/RELEASING.md` is filled in. The repository README now says thirty clips and names the eighteen that 1.0.0 actually ships.
 - `featured: false` is a recommendation. Flip it if this project should sit in the homepage stack.
 - Embeddability is header evidence from one request on 2026-12-08, not a long-running monitor. No `X-Frame-Options` and no CSP were present. A later Cloudflare or Worker header would make the iframe fail closed only if the portfolio re-checks; until then `embeddable: true` matches what was served.
 - Light-theme green and terracotta are OKLCH in `docs/src/index.css`. Only the favicon ink `#1c1914` and lime `#d6f25a` are literal hex in the repo. The middle gradient stop `#3f4d1c` is a suggested bridge, not a token.
