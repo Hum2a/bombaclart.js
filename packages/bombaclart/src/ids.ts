@@ -18,6 +18,18 @@ export const SOUND_IDS = [
   "chipmunk",
   "echo",
   "airhorn",
+  "bright",
+  "soft",
+  "stern",
+  "melodic",
+  "smooth",
+  "calm",
+  "gravelly",
+  "cheeky",
+  "posh",
+  "soft-uk",
+  "proper",
+  "storyteller",
 ] as const;
 
 export type SoundId = (typeof SOUND_IDS)[number];

@@ -30,7 +30,7 @@ interface ParsedCli {
 
 const HELP = `bombaclart.js ${version}
 
-Play a bombaclart. Eighteen of them, precisely.
+Play a bombaclart. Thirty of them, precisely.
 
 Usage
   bombaclart [sound] [options]

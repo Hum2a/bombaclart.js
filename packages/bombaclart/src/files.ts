@@ -78,6 +78,54 @@ export const FILE_URLS: Record<SoundId, { mp3: string; ogg: string }> = {
     mp3: new URL("../sounds/airhorn.mp3", import.meta.url).href,
     ogg: new URL("../sounds/airhorn.ogg", import.meta.url).href,
   },
+  bright: {
+    mp3: new URL("../sounds/bright.mp3", import.meta.url).href,
+    ogg: new URL("../sounds/bright.ogg", import.meta.url).href,
+  },
+  soft: {
+    mp3: new URL("../sounds/soft.mp3", import.meta.url).href,
+    ogg: new URL("../sounds/soft.ogg", import.meta.url).href,
+  },
+  stern: {
+    mp3: new URL("../sounds/stern.mp3", import.meta.url).href,
+    ogg: new URL("../sounds/stern.ogg", import.meta.url).href,
+  },
+  melodic: {
+    mp3: new URL("../sounds/melodic.mp3", import.meta.url).href,
+    ogg: new URL("../sounds/melodic.ogg", import.meta.url).href,
+  },
+  smooth: {
+    mp3: new URL("../sounds/smooth.mp3", import.meta.url).href,
+    ogg: new URL("../sounds/smooth.ogg", import.meta.url).href,
+  },
+  calm: {
+    mp3: new URL("../sounds/calm.mp3", import.meta.url).href,
+    ogg: new URL("../sounds/calm.ogg", import.meta.url).href,
+  },
+  gravelly: {
+    mp3: new URL("../sounds/gravelly.mp3", import.meta.url).href,
+    ogg: new URL("../sounds/gravelly.ogg", import.meta.url).href,
+  },
+  cheeky: {
+    mp3: new URL("../sounds/cheeky.mp3", import.meta.url).href,
+    ogg: new URL("../sounds/cheeky.ogg", import.meta.url).href,
+  },
+  posh: {
+    mp3: new URL("../sounds/posh.mp3", import.meta.url).href,
+    ogg: new URL("../sounds/posh.ogg", import.meta.url).href,
+  },
+  "soft-uk": {
+    mp3: new URL("../sounds/soft-uk.mp3", import.meta.url).href,
+    ogg: new URL("../sounds/soft-uk.ogg", import.meta.url).href,
+  },
+  proper: {
+    mp3: new URL("../sounds/proper.mp3", import.meta.url).href,
+    ogg: new URL("../sounds/proper.ogg", import.meta.url).href,
+  },
+  storyteller: {
+    mp3: new URL("../sounds/storyteller.mp3", import.meta.url).href,
+    ogg: new URL("../sounds/storyteller.ogg", import.meta.url).href,
+  },
 };
 
 /** `file:` URL to a filesystem path, without pulling in `node:url` (so browsers can bundle the module). */
