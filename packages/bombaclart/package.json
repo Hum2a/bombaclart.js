@@ -1,7 +1,7 @@
 {
   "name": "bombaclart.js",
   "version": "1.0.0",
-  "description": "Eighteen bombaclart noises, as a typed, zero-dependency sound library for the browser, Node, and the terminal.",
+  "description": "Thirty bombaclart noises, as a typed, zero-dependency sound library for the browser, Node, and the terminal.",
   "license": "MIT",
   "author": "Humza Butt (https://github.com/Hum2a)",
   "homepage": "https://bombaclart.humza.website",

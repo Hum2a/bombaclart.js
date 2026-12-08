@@ -186,6 +186,126 @@
       "voice": "am_puck",
       "loudnessLUFS": -16.0,
       "truePeakDb": -2.0
+    },
+    {
+      "id": "bright",
+      "file": "sounds/bright.mp3",
+      "ogg": "sounds/bright.ogg",
+      "durationMs": 876,
+      "description": "Bright, upbeat bombaclart.",
+      "voice": "af_bella",
+      "loudnessLUFS": -16.0,
+      "truePeakDb": -1.4
+    },
+    {
+      "id": "soft",
+      "file": "sounds/soft.mp3",
+      "ogg": "sounds/soft.ogg",
+      "durationMs": 1096,
+      "description": "Soft, gentle bombaclart.",
+      "voice": "af_nicole",
+      "loudnessLUFS": -16.5,
+      "truePeakDb": -1.0
+    },
+    {
+      "id": "stern",
+      "file": "sounds/stern.mp3",
+      "ogg": "sounds/stern.ogg",
+      "durationMs": 941,
+      "description": "Stern, measured bombaclart.",
+      "voice": "af_sarah",
+      "loudnessLUFS": -16.0,
+      "truePeakDb": -1.2
+    },
+    {
+      "id": "melodic",
+      "file": "sounds/melodic.mp3",
+      "ogg": "sounds/melodic.ogg",
+      "durationMs": 895,
+      "description": "Melodic, sing-song bombaclart.",
+      "voice": "af_aoede",
+      "loudnessLUFS": -16.0,
+      "truePeakDb": -3.6
+    },
+    {
+      "id": "smooth",
+      "file": "sounds/smooth.mp3",
+      "ogg": "sounds/smooth.ogg",
+      "durationMs": 880,
+      "description": "Smooth, laid-back bombaclart.",
+      "voice": "af_kore",
+      "loudnessLUFS": -16.0,
+      "truePeakDb": -1.6
+    },
+    {
+      "id": "calm",
+      "file": "sounds/calm.mp3",
+      "ogg": "sounds/calm.ogg",
+      "durationMs": 1292,
+      "description": "Calm, even bombaclart.",
+      "voice": "am_echo",
+      "loudnessLUFS": -16.0,
+      "truePeakDb": -1.7
+    },
+    {
+      "id": "gravelly",
+      "file": "sounds/gravelly.mp3",
+      "ogg": "sounds/gravelly.ogg",
+      "durationMs": 846,
+      "description": "Gravelly, rough-edged bombaclart.",
+      "voice": "am_fenrir",
+      "loudnessLUFS": -16.0,
+      "truePeakDb": -1.4
+    },
+    {
+      "id": "cheeky",
+      "file": "sounds/cheeky.mp3",
+      "ogg": "sounds/cheeky.ogg",
+      "durationMs": 933,
+      "description": "Playful, cheeky bombaclart.",
+      "voice": "am_adam",
+      "loudnessLUFS": -16.0,
+      "truePeakDb": -1.2
+    },
+    {
+      "id": "posh",
+      "file": "sounds/posh.mp3",
+      "ogg": "sounds/posh.ogg",
+      "durationMs": 1045,
+      "description": "Posh British bombaclart.",
+      "voice": "bf_emma",
+      "loudnessLUFS": -16.0,
+      "truePeakDb": -1.0
+    },
+    {
+      "id": "soft-uk",
+      "file": "sounds/soft-uk.mp3",
+      "ogg": "sounds/soft-uk.ogg",
+      "durationMs": 1071,
+      "description": "Soft British bombaclart.",
+      "voice": "bf_isabella",
+      "loudnessLUFS": -16.0,
+      "truePeakDb": -2.4
+    },
+    {
+      "id": "proper",
+      "file": "sounds/proper.mp3",
+      "ogg": "sounds/proper.ogg",
+      "durationMs": 1240,
+      "description": "Deep, proper British bombaclart.",
+      "voice": "bm_george",
+      "loudnessLUFS": -16.0,
+      "truePeakDb": -3.3
+    },
+    {
+      "id": "storyteller",
+      "file": "sounds/storyteller.mp3",
+      "ogg": "sounds/storyteller.ogg",
+      "durationMs": 1034,
+      "description": "Warm, storyteller British bombaclart.",
+      "voice": "bm_lewis",
+      "loudnessLUFS": -16.0,
+      "truePeakDb": -1.3
     }
   ]
 }

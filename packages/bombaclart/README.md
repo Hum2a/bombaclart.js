@@ -5,7 +5,7 @@
 [![license](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
 [![CI](https://github.com/Hum2a/bombaclart.js/actions/workflows/ci.yml/badge.svg)](https://github.com/Hum2a/bombaclart.js/actions/workflows/ci.yml)
 
-Eighteen bombaclart noises, as a typed sound library. Zero runtime dependencies. ESM and CJS, a CLI, and an optional React hook.
+Thirty bombaclart noises, as a typed sound library. Zero runtime dependencies. ESM and CJS, a CLI, and an optional React hook.
 
 The clips are original [Kokoro-82M](https://github.com/hexgrad/kokoro) speech (Apache-2.0), loudness-normalised and shipped under the MIT licence. Nothing here is a ripped meme. See [CREDITS.md](./CREDITS.md).
 
@@ -132,6 +132,18 @@ The next `error` / `unhandledrejection` (browser) or `uncaughtException` / `unha
 | `chipmunk`    | 0.84s  | Chipmunk: pitched way up.                                   |
 | `echo`        | 2.60s  | Stadium announcer: big reverb and echo tail.                |
 | `airhorn`     | 2.10s  | Synthesized airhorn blasts followed by a bombaclart.        |
+| `bright`      | 0.88s  | Bright, upbeat bombaclart.                                  |
+| `soft`        | 1.10s  | Soft, gentle bombaclart.                                    |
+| `stern`       | 0.94s  | Stern, measured bombaclart.                                 |
+| `melodic`     | 0.90s  | Melodic, sing-song bombaclart.                              |
+| `smooth`      | 0.88s  | Smooth, laid-back bombaclart.                               |
+| `calm`        | 1.29s  | Calm, even bombaclart.                                      |
+| `gravelly`    | 0.85s  | Gravelly, rough-edged bombaclart.                           |
+| `cheeky`      | 0.93s  | Playful, cheeky bombaclart.                                 |
+| `posh`        | 1.05s  | Posh British bombaclart.                                    |
+| `soft-uk`     | 1.07s  | Soft British bombaclart.                                    |
+| `proper`      | 1.24s  | Deep, proper British bombaclart.                            |
+| `storyteller` | 1.03s  | Warm, storyteller British bombaclart.                       |
 
 Mono, 44.1 kHz. MP3 is 96 kbps CBR. Ogg is Vorbis q3. Integrated loudness is about −16 LUFS.
 
