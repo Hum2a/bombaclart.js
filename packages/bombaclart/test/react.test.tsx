@@ -1,5 +1,5 @@
 /** @vitest-environment happy-dom */
-import { renderHook, act, waitFor } from "@testing-library/react";
+import { cleanup, renderHook, act, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 import { useBombaclart } from "../src/react.js";
 
@@ -40,11 +40,19 @@ class FakeAudio {
 }
 
 describe("useBombaclart", () => {
+  const host = globalThis as { window?: { Audio?: unknown }; Audio?: unknown };
+  const originalAudio = host.Audio;
+  const originalWindowAudio = host.window?.Audio;
+
   afterEach(() => {
+    cleanup();
     FakeAudio.instances = [];
-    const host = globalThis as { window?: { Audio?: unknown }; Audio?: unknown };
-    delete host.Audio;
-    if (host.window) delete host.window.Audio;
+    if (originalAudio) host.Audio = originalAudio;
+    else delete host.Audio;
+    if (host.window) {
+      if (originalWindowAudio) host.window.Audio = originalWindowAudio;
+      else delete host.window.Audio;
+    }
   });
 
   it("plays, tracks the active id, and stops on demand", async () => {

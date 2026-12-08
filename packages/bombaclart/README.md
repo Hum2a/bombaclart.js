@@ -42,7 +42,7 @@ await handle.finished;
 
 ## Node
 
-The same `play()` talks to the OS player: `afplay` on macOS, a PowerShell `MediaPlayer` on Windows, and on Linux `ffplay`, then `mpg123`, `paplay`, or `aplay`. If none of those exist it throws `BombaclartError` with code `NO_PLAYER` and the file path, instead of crashing the process.
+The same `play()` talks to the OS player: `afplay` on macOS, a PowerShell `MediaPlayer` on Windows, and on Linux `ffplay`, then `mpg123` for mp3 or `paplay`. `aplay` only reads WAV, so it is not used. If none of the supported players exist it throws `BombaclartError` with code `NO_PLAYER` and the file path, instead of crashing the process.
 
 ```ts
 import { play, soundPath } from "bombaclart.js";
@@ -51,7 +51,7 @@ await play("whisper", { volume: 0.4 });
 console.log(soundPath("classic"));
 ```
 
-`ffplay` honours `playbackRate`. `mpg123`, `paplay`, and `aplay` do not.
+`ffplay` honours `playbackRate`. `mpg123` and `paplay` do not.
 
 ## React
 
@@ -107,7 +107,7 @@ const off = bombaclartOnError({ sound: "disbelief" });
 
 The next `error` / `unhandledrejection` (browser) or `uncaughtException` / `unhandledRejection` (Node) plays one clip. In Node the process still exits with code 1 after the clip. Call `off()` to remove the listeners.
 
-`chaos({ count, gapMs })` plays a short run of random clips and returns a handle whose `stop()` ends the run.
+`const handle = await chaos({ count, gapMs })` plays a short run of random clips. `handle.stop()` ends the run, and `handle.finished` settles when it does.
 
 ## Sounds
 

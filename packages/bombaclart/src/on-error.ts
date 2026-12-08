@@ -54,20 +54,16 @@ export function bombaclartOnError(options: OnErrorOptions = {}): () => void {
   const proc = nodeProcess();
   if (!proc) return () => {};
 
-  const onUncaught = (error: unknown) => {
+  let exitChain: Promise<void> | null = null;
+  const holdExit = (error: unknown) => {
     console.error(error);
-    void Promise.resolve(playOnce())
+    exitChain ??= Promise.resolve(playOnce())
       .then((playback) => playback?.finished)
       .catch(() => undefined)
       .finally(() => proc.exit(1));
   };
-  const onRejection = (error: unknown) => {
-    console.error(error);
-    void Promise.resolve(playOnce())
-      .then((playback) => playback?.finished)
-      .catch(() => undefined)
-      .finally(() => proc.exit(1));
-  };
+  const onUncaught = (error: unknown) => holdExit(error);
+  const onRejection = (error: unknown) => holdExit(error);
 
   proc.on("uncaughtException", onUncaught);
   proc.on("unhandledRejection", onRejection);

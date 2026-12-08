@@ -20,7 +20,7 @@ export function Soundboard() {
             Soundboard
           </h2>
           <p className="text-sm text-muted-foreground">
-            Every clip in the package. Keys 1–9 play the first row.
+            Every clip in the package. Keys 1–9 play the first nine clips when shortcuts are on.
           </p>
         </div>
         <label className="flex items-center gap-3 text-sm text-muted-foreground">

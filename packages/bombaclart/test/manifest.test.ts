@@ -47,6 +47,8 @@ describe("manifest", () => {
       expect(sound.description).toBe(raw?.description);
       expect(sound.file).toBe(raw?.file);
       expect(sound.ogg).toBe(raw?.ogg);
+      expect(decodeURIComponent(sound.mp3Url)).toContain(sound.file);
+      expect(decodeURIComponent(sound.oggUrl)).toContain(sound.ogg);
     }
   });
 });

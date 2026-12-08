@@ -56,6 +56,7 @@ describe("catalogue API", () => {
     await expect(play("classic", { volume: 2 })).rejects.toMatchObject({ code: "INVALID_OPTION" });
     await expect(play("classic", { playbackRate: 0 })).rejects.toMatchObject({ code: "INVALID_OPTION" });
     await expect(play("classic", { loop: 0 })).rejects.toMatchObject({ code: "INVALID_OPTION" });
+    await expect(play("" as "classic")).rejects.toMatchObject({ code: "UNKNOWN_SOUND" });
     await expect(play("nope" as "classic")).rejects.toMatchObject({ code: "UNKNOWN_SOUND" });
   });
 

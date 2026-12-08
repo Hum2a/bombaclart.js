@@ -18,7 +18,6 @@ export interface CommandItem {
   subtitle?: string;
   icon?: React.ReactNode;
   keywords?: string;
-  shortcut?: string;
   preview?: { description: string; details?: [string, string][] };
   onSelect?: () => void;
 }
@@ -141,7 +140,13 @@ export function CommandPalette({
     const onKey = (event: KeyboardEvent) => {
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
         event.preventDefault();
-        setOpen((value) => !value);
+        setOpen((value) => {
+          if (value) {
+            setQuery("");
+            setActive(0);
+          }
+          return !value;
+        });
       }
     };
     window.addEventListener("keydown", onKey);
@@ -176,12 +181,21 @@ export function CommandPalette({
       event.preventDefault();
       setActive((value) => (value - 1 + count) % Math.max(1, count));
       flash("up");
-    } else if (event.key === "Home") {
-      event.preventDefault();
-      setActive(0);
-    } else if (event.key === "End") {
-      event.preventDefault();
-      setActive(Math.max(0, count - 1));
+    } else if (event.key === "Tab") {
+      const root = event.currentTarget as HTMLElement;
+      const focusable = Array.from(
+        root.querySelectorAll<HTMLElement>("button, a[href], input, [tabindex]"),
+      ).filter((node) => !node.hasAttribute("disabled") && node.tabIndex !== -1);
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (!first || !last) return;
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
     } else if (event.key === "Enter") {
       event.preventDefault();
       flash("enter");

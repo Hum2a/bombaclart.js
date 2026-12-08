@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, MotionConfig, motion } from "motion/react";
 import { Globe, Lock, Smartphone } from "lucide-react";
 
 function TypeTester() {
@@ -135,101 +135,103 @@ const tile = "flex flex-col overflow-hidden rounded-xl border border-border bg-c
 /** 21st.dev bento grid, retold for this library and this colour system. */
 export function FeatureBento() {
   return (
-    <section className="mx-auto w-full max-w-6xl px-4 py-16">
-      <motion.p
-        className="mb-6 text-sm font-medium tracking-[0.2em] text-muted-foreground uppercase"
-        initial={{ opacity: 0, y: 12 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-      >
-        The whole package
-      </motion.p>
-      <div className="grid auto-rows-[200px] grid-cols-1 gap-4 md:grid-cols-6">
-        <motion.div
-          className={`${tile} md:col-span-2 md:row-span-2`}
-          initial={{ opacity: 0, y: 24 }}
+    <MotionConfig reducedMotion="user">
+      <section className="mx-auto w-full max-w-6xl px-4 py-16">
+        <motion.p
+          className="mb-6 text-sm font-medium tracking-[0.2em] text-muted-foreground uppercase"
+          initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
         >
-          <div className="flex-1">
-            <TypeTester />
-          </div>
-          <h3 className="font-heading text-xl">Typed ids</h3>
-          <p className="text-sm text-muted-foreground">
-            Eighteen literal sound names. Autocomplete does the remembering.
-          </p>
-        </motion.div>
-        <motion.div
-          className={`${tile} md:col-span-2`}
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-        >
-          <div className="flex-1">
-            <LayoutAnimation />
-          </div>
-          <h3 className="font-heading text-xl">One soundboard</h3>
-          <p className="text-sm text-muted-foreground">
-            The same files in the browser, in Node, and in the terminal.
-          </p>
-        </motion.div>
-        <motion.div
-          className={`${tile} md:col-span-2 md:row-span-2`}
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-        >
-          <div className="flex flex-1 items-center justify-center">
-            <GlobalNetwork />
-          </div>
-          <h3 className="flex items-center gap-2 font-heading text-xl">
-            <Globe /> Everywhere
-          </h3>
-          <p className="text-sm text-muted-foreground">ESM and CJS, plus a React hook when you want one.</p>
-        </motion.div>
-        <motion.div
-          className={`${tile} md:col-span-2`}
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-        >
-          <div className="flex-1">
-            <SpeedIndicator />
-          </div>
-          <h3 className="font-heading text-xl">Short on purpose</h3>
-          <p className="text-sm text-muted-foreground">
-            Most clips are about a second. Echo and airhorn linger.
-          </p>
-        </motion.div>
-        <motion.div
-          className={`${tile} md:col-span-3`}
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-        >
-          <div className="flex-1">
-            <SealRow />
-          </div>
-          <h3 className="flex items-center gap-2 font-heading text-xl">
-            <Lock /> MIT, audio included
-          </h3>
-          <p className="text-sm text-muted-foreground">Original Kokoro speech. No downloaded meme clips.</p>
-        </motion.div>
-        <motion.div
-          className={`${tile} md:col-span-3`}
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-        >
-          <div className="flex flex-1 items-center justify-center">
-            <Smartphone className="size-16" />
-          </div>
-          <h3 className="font-heading text-xl">useBombaclart()</h3>
-          <p className="text-sm text-muted-foreground">
-            Optional React hook. It stops when the component goes away.
-          </p>
-        </motion.div>
-      </div>
-    </section>
+          The whole package
+        </motion.p>
+        <div className="grid auto-rows-[200px] grid-cols-1 gap-4 md:grid-cols-6">
+          <motion.div
+            className={`${tile} md:col-span-2 md:row-span-2`}
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+          >
+            <div className="flex-1">
+              <TypeTester />
+            </div>
+            <h3 className="font-heading text-xl">Typed ids</h3>
+            <p className="text-sm text-muted-foreground">
+              Eighteen literal sound names. Autocomplete does the remembering.
+            </p>
+          </motion.div>
+          <motion.div
+            className={`${tile} md:col-span-2`}
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+          >
+            <div className="flex-1">
+              <LayoutAnimation />
+            </div>
+            <h3 className="font-heading text-xl">One soundboard</h3>
+            <p className="text-sm text-muted-foreground">
+              The same files in the browser, in Node, and in the terminal.
+            </p>
+          </motion.div>
+          <motion.div
+            className={`${tile} md:col-span-2 md:row-span-2`}
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+          >
+            <div className="flex flex-1 items-center justify-center">
+              <GlobalNetwork />
+            </div>
+            <h3 className="flex items-center gap-2 font-heading text-xl">
+              <Globe /> Everywhere
+            </h3>
+            <p className="text-sm text-muted-foreground">ESM and CJS, plus a React hook when you want one.</p>
+          </motion.div>
+          <motion.div
+            className={`${tile} md:col-span-2`}
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+          >
+            <div className="flex-1">
+              <SpeedIndicator />
+            </div>
+            <h3 className="font-heading text-xl">Short on purpose</h3>
+            <p className="text-sm text-muted-foreground">
+              Most clips are about a second. Echo and airhorn linger.
+            </p>
+          </motion.div>
+          <motion.div
+            className={`${tile} md:col-span-3`}
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+          >
+            <div className="flex-1">
+              <SealRow />
+            </div>
+            <h3 className="flex items-center gap-2 font-heading text-xl">
+              <Lock /> MIT, audio included
+            </h3>
+            <p className="text-sm text-muted-foreground">Original Kokoro speech. No downloaded meme clips.</p>
+          </motion.div>
+          <motion.div
+            className={`${tile} md:col-span-3`}
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+          >
+            <div className="flex flex-1 items-center justify-center">
+              <Smartphone className="size-16" />
+            </div>
+            <h3 className="font-heading text-xl">useBombaclart()</h3>
+            <p className="text-sm text-muted-foreground">
+              Optional React hook. It stops when the component goes away.
+            </p>
+          </motion.div>
+        </div>
+      </section>
+    </MotionConfig>
   );
 }

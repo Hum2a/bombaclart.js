@@ -16,7 +16,7 @@ export interface PlayerInvocation {
   args: string[];
 }
 
-const LINUX_ORDER = ["ffplay", "mpg123", "paplay", "aplay"] as const;
+/** aplay only decodes WAV, and mpg123 only decodes MPEG audio, so neither is a general fallback. */
 
 export function commandExists(command: string, platform: NodeJS.Platform = process.platform): boolean {
   const checker = platform === "win32" ? "where" : "which";
@@ -32,10 +32,13 @@ export function commandExists(command: string, platform: NodeJS.Platform = proce
 export function resolvePlayer(
   platform: NodeJS.Platform,
   exists: (command: string) => boolean = commandExists,
+  format: "mp3" | "ogg" = "mp3",
 ): string | null {
   if (platform === "darwin") return exists("afplay") ? "afplay" : null;
   if (platform === "win32") return exists("powershell") ? "powershell" : null;
-  for (const command of LINUX_ORDER) {
+  const order =
+    format === "ogg" ? (["ffplay", "paplay"] as const) : (["ffplay", "mpg123", "paplay"] as const);
+  for (const command of order) {
     if (exists(command)) return command;
   }
   return null;
@@ -122,11 +125,11 @@ export interface NodePlaybackInput {
 export function startNodePlayback(input: NodePlaybackInput): Playback {
   const player =
     input.player === undefined
-      ? resolvePlayer(process.platform, input.exists ?? commandExists)
+      ? resolvePlayer(process.platform, input.exists ?? commandExists, input.options.format)
       : input.player;
   if (!player) {
     throw new BombaclartError(
-      "No supported audio player found. Install ffmpeg (ffplay) or mpg123, or play the file yourself: " +
+      "No supported audio player found. Install ffmpeg (ffplay). mpg123 can play mp3, and paplay can play either format when PulseAudio can decode it. aplay only reads WAV, so it is not used. The file is at " +
         fileUrlToPath(input.url),
       "NO_PLAYER",
     );
@@ -147,14 +150,19 @@ export function startNodePlayback(input: NodePlaybackInput): Playback {
   });
   void finished.catch(() => undefined);
 
+  const detachAbort = () => {
+    input.options.signal?.removeEventListener("abort", stop);
+  };
   const resolveOnce = () => {
     if (settled) return;
     settled = true;
+    detachAbort();
     resolveFinished();
   };
   const rejectOnce = (error: unknown) => {
     if (settled) return;
     settled = true;
+    detachAbort();
     rejectFinished(
       error instanceof BombaclartError
         ? error
@@ -208,7 +216,7 @@ export function startNodePlayback(input: NodePlaybackInput): Playback {
         resolveOnce();
         return;
       }
-      if (code !== 0 && code !== null) {
+      if (code !== 0) {
         rejectOnce(
           new BombaclartError(
             `${player} exited with code ${code}. The clip is at ${file}.`,

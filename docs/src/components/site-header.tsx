@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import { Link, NavLink, useNavigate } from "react-router";
 import { BookOpen, Menu, Moon, Sun, Terminal, Volume2 } from "lucide-react";
 import { useTheme } from "next-themes";
@@ -23,6 +23,7 @@ const primary = [
 
 export function SiteHeader() {
   const navigate = useNavigate();
+  const [menuOpen, setMenuOpen] = useState(false);
   const { setTheme } = useTheme();
   const { sounds, play } = usePlayer();
 
@@ -92,7 +93,7 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-background">
       <div className="mx-auto flex h-16 w-full max-w-6xl items-center gap-3 px-4">
-        <Sheet>
+        <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
           <SheetTrigger asChild>
             <Button type="button" variant="ghost" size="icon" className="lg:hidden" aria-label="Open menu">
               <Menu />
@@ -103,11 +104,16 @@ export function SiteHeader() {
               <SheetTitle className="font-heading">bombaclart.js</SheetTitle>
             </SheetHeader>
             <nav className="flex flex-col gap-1 px-4" aria-label="Mobile">
-              <Link to="/" className="rounded-lg px-3 py-2 hover:bg-muted">
+              <Link to="/" className="rounded-lg px-3 py-2 hover:bg-muted" onClick={() => setMenuOpen(false)}>
                 Soundboard
               </Link>
               {docLinks.map((link) => (
-                <Link key={link.href} to={link.href} className="rounded-lg px-3 py-2 hover:bg-muted">
+                <Link
+                  key={link.href}
+                  to={link.href}
+                  className="rounded-lg px-3 py-2 hover:bg-muted"
+                  onClick={() => setMenuOpen(false)}
+                >
                   {link.title}
                 </Link>
               ))}

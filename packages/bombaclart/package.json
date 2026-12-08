@@ -32,6 +32,12 @@
   },
   "exports": {
     ".": {
+      "browser": {
+        "types": "./dist/index.d.ts",
+        "import": "./dist/index.browser.js",
+        "require": "./dist/index.browser.cjs",
+        "default": "./dist/index.browser.js"
+      },
       "import": {
         "types": "./dist/index.d.ts",
         "default": "./dist/index.js"
@@ -42,6 +48,12 @@
       }
     },
     "./react": {
+      "browser": {
+        "types": "./dist/react.d.ts",
+        "import": "./dist/react.browser.js",
+        "require": "./dist/react.browser.cjs",
+        "default": "./dist/react.browser.js"
+      },
       "import": {
         "types": "./dist/react.d.ts",
         "default": "./dist/react.js"

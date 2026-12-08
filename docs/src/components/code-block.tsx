@@ -17,6 +17,9 @@ function highlighter() {
       import("@shikijs/langs/json"),
     ],
     engine: createJavaScriptRegexEngine(),
+  }).catch((error: unknown) => {
+    highlighterPromise = null;
+    throw error;
   });
   return highlighterPromise;
 }
@@ -45,6 +48,9 @@ export function CodeBlock({
       )
       .then((next) => {
         if (!cancelled) setHtml(next);
+      })
+      .catch(() => {
+        if (!cancelled) setHtml("");
       });
     return () => {
       cancelled = true;

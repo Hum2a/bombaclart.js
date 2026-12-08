@@ -35,7 +35,13 @@ describe("OS player selection", () => {
 
   it("falls through the linux players in order", () => {
     expect(resolvePlayer("linux", (command) => command === "mpg123")).toBe("mpg123");
+    expect(resolvePlayer("linux", (command) => command === "mpg123", "ogg")).toBeNull();
     expect(resolvePlayer("linux", (command) => command === "paplay" || command === "aplay")).toBe("paplay");
+    expect(resolvePlayer("linux", (command) => command === "aplay")).toBeNull();
+  });
+
+  it("treats loop: false as a single play", () => {
+    expect(normalizeOptions({ loop: false }).loop).toBe(1);
   });
 
   it("builds player arguments", () => {
@@ -119,6 +125,30 @@ describe("node playback", () => {
       spawnImpl: () => fakeChild(1),
     });
     await expect(playback.finished).rejects.toMatchObject({ code: "PLAYBACK_FAILED" });
+  });
+
+  it("rejects when the player emits an error or closes without a status", async () => {
+    const missing = startNodePlayback({
+      sound,
+      url: sound.mp3Url,
+      options: normalizeOptions({}),
+      player: "ffplay",
+      spawnImpl: () => {
+        const child = fakeChild(null, false);
+        queueMicrotask(() => child.emit("error", new Error("spawn ENOENT")));
+        return child;
+      },
+    });
+    await expect(missing.finished).rejects.toMatchObject({ code: "PLAYBACK_FAILED" });
+
+    const killed = startNodePlayback({
+      sound,
+      url: sound.mp3Url,
+      options: normalizeOptions({}),
+      player: "ffplay",
+      spawnImpl: () => fakeChild(null),
+    });
+    await expect(killed.finished).rejects.toMatchObject({ code: "PLAYBACK_FAILED" });
   });
 
   it("throws when no player exists", () => {

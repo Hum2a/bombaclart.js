@@ -54,4 +54,48 @@ describe("chaos", () => {
   it("rejects a nonsense count", async () => {
     await expect(chaos({ count: 0 })).rejects.toMatchObject({ code: "INVALID_OPTION" });
   });
+
+  it("stop() during the gap does not start another clip", async () => {
+    vi.useFakeTimers();
+    play.mockImplementation(async () => ({
+      id: "echo",
+      stop: () => {},
+      finished: Promise.resolve(),
+    }));
+    const playback = await chaos({ count: 4, gapMs: 200 });
+    playback.stop();
+    await vi.runAllTimersAsync();
+    await playback.finished;
+    expect(play).toHaveBeenCalledTimes(1);
+    vi.useRealTimers();
+  });
+
+  it("aborting the signal stops the run", async () => {
+    vi.useFakeTimers();
+    const controller = new AbortController();
+    play.mockImplementation(async () => ({
+      id: "echo",
+      stop: () => {},
+      finished: Promise.resolve(),
+    }));
+    const playback = await chaos({ count: 3, gapMs: 500, signal: controller.signal });
+    controller.abort();
+    await vi.runAllTimersAsync();
+    await playback.finished;
+    expect(play).toHaveBeenCalledTimes(1);
+    vi.useRealTimers();
+  });
+
+  it("rejects finished when a later clip fails", async () => {
+    play.mockImplementationOnce(async () => ({
+      id: "echo",
+      stop: () => {},
+      finished: Promise.resolve(),
+    }));
+    play.mockImplementationOnce(async () => {
+      throw new Error("nope");
+    });
+    const playback = await chaos({ count: 2, gapMs: 0 });
+    await expect(playback.finished).rejects.toThrow("nope");
+  });
 });

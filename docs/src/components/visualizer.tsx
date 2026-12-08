@@ -41,6 +41,11 @@ export function Visualizer({ analyser }: { analyser: AnalyserNode | null }) {
     };
 
     draw();
+    if (!analyser) {
+      const onResize = () => draw();
+      window.addEventListener("resize", onResize);
+      return () => window.removeEventListener("resize", onResize);
+    }
     return () => window.cancelAnimationFrame(frame);
   }, [analyser]);
 

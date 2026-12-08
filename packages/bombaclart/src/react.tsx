@@ -25,39 +25,59 @@ export function useBombaclart(options?: PlayOptions): UseBombaclartResult {
   const optionsRef = useRef(options);
   optionsRef.current = options;
   const mounted = useRef(true);
+  const ticket = useRef(0);
+
+  const release = useCallback((playback: Playback) => {
+    if (current.current !== playback) return;
+    current.current = null;
+    if (mounted.current) setActive(null);
+  }, []);
 
   const stop = useCallback(() => {
+    ticket.current += 1;
     current.current?.stop();
     current.current = null;
     if (mounted.current) setActive(null);
   }, []);
 
-  const playSound = useCallback(async (id?: SoundId, overrides?: PlayOptions) => {
-    current.current?.stop();
-    if (mounted.current) setError(null);
-    const merged: PlayOptions = { ...optionsRef.current, ...overrides };
-    try {
-      const playback = id ? await play(id, merged) : await play(merged);
-      current.current = playback;
-      if (mounted.current) setActive(playback.id);
-      void playback.finished.finally(() => {
-        if (current.current === playback) {
-          current.current = null;
-          if (mounted.current) setActive(null);
+  const playSound = useCallback(
+    async (id?: SoundId, overrides?: PlayOptions) => {
+      current.current?.stop();
+      const mine = ++ticket.current;
+      if (mounted.current) setError(null);
+      const merged: PlayOptions = { ...optionsRef.current, ...overrides };
+      try {
+        const playback = id ? await play(id, merged) : await play(merged);
+        if (!mounted.current || mine !== ticket.current) {
+          playback.stop();
+          return playback;
         }
-      });
-      return playback;
-    } catch (caught) {
-      const reason = caught instanceof Error ? caught : new Error("Playback failed.");
-      if (mounted.current) setError(reason);
-      throw reason;
-    }
-  }, []);
+        current.current = playback;
+        setActive(playback.id);
+        void playback.finished.then(
+          () => release(playback),
+          (error: unknown) => {
+            release(playback);
+            if (mounted.current) {
+              setError(error instanceof Error ? error : new Error("Playback failed."));
+            }
+          },
+        );
+        return playback;
+      } catch (caught) {
+        const reason = caught instanceof Error ? caught : new Error("Playback failed.");
+        if (mounted.current && mine === ticket.current) setError(reason);
+        throw reason;
+      }
+    },
+    [release],
+  );
 
   useEffect(() => {
     mounted.current = true;
     return () => {
       mounted.current = false;
+      ticket.current += 1;
       current.current?.stop();
       current.current = null;
     };

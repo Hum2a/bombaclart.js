@@ -95,19 +95,25 @@ export function startBrowserPlayback(input: BrowserPlaybackInput): Promise<Playb
     void audio.play().catch(rejectOnce);
   });
 
+  const handle = (): Playback => ({
+    id: sound.id as SoundId,
+    stop,
+    finished,
+    element: audio,
+  });
+
   if (options.signal) {
-    if (options.signal.aborted) stop();
-    else options.signal.addEventListener("abort", stop, { once: true });
+    if (options.signal.aborted) {
+      stop();
+      return Promise.resolve(handle());
+    }
+    options.signal.addEventListener("abort", stop, { once: true });
   }
 
   return audio.play().then(
-    () => ({
-      id: sound.id as SoundId,
-      stop,
-      finished,
-      element: audio,
-    }),
+    () => handle(),
     (error: unknown) => {
+      if (stopped) return handle();
       rejectOnce(error);
       throw error instanceof BombaclartError
         ? error

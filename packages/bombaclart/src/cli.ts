@@ -1,3 +1,4 @@
+import { realpathSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 import { list, type AudioFormat } from "./catalog.js";
 import { isSoundId } from "./ids.js";
@@ -217,7 +218,11 @@ export async function main(argv: string[], io: CliIo = {}): Promise<number> {
 function invokedDirectly(): boolean {
   const argvPath = process.argv[1];
   if (!argvPath) return false;
-  return import.meta.url === pathToFileURL(argvPath).href;
+  try {
+    return import.meta.url === pathToFileURL(realpathSync(argvPath)).href;
+  } catch {
+    return import.meta.url === pathToFileURL(argvPath).href;
+  }
 }
 
 if (invokedDirectly()) {

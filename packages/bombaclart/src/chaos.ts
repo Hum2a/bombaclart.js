@@ -38,7 +38,7 @@ export async function chaos(options: ChaosOptions = {}): Promise<Playback> {
     throw new BombaclartError("gapMs must be a finite number from 0 to 10000.", "INVALID_OPTION");
   }
 
-  const { count: _count, gapMs: _gap, loop: _loop, ...playOptions } = options;
+  const { count: _count, gapMs: _gap, loop: _loop, signal, ...playOptions } = options;
   let stopped = false;
   let current: Playback | undefined;
 
@@ -47,9 +47,21 @@ export async function chaos(options: ChaosOptions = {}): Promise<Playback> {
   if (stopped) first.stop();
 
   let resolveFinished!: () => void;
-  const finished = new Promise<void>((resolve) => {
+  let rejectFinished!: (error: unknown) => void;
+  const finished = new Promise<void>((resolve, reject) => {
     resolveFinished = resolve;
+    rejectFinished = reject;
   });
+  void finished.catch(() => undefined);
+
+  const stop = () => {
+    stopped = true;
+    current?.stop();
+  };
+  if (signal) {
+    if (signal.aborted) stop();
+    else signal.addEventListener("abort", stop);
+  }
 
   void (async () => {
     try {
@@ -65,22 +77,15 @@ export async function chaos(options: ChaosOptions = {}): Promise<Playback> {
         }
         await current.finished;
       }
-    } catch {
-      stopped = true;
-    } finally {
       resolveFinished();
+    } catch (error) {
+      stopped = true;
+      current?.stop();
+      rejectFinished(error);
+    } finally {
+      signal?.removeEventListener("abort", stop);
     }
   })();
-
-  const stop = () => {
-    stopped = true;
-    current?.stop();
-  };
-
-  if (options.signal) {
-    if (options.signal.aborted) stop();
-    else options.signal.addEventListener("abort", stop, { once: true });
-  }
 
   return {
     id: first.id,

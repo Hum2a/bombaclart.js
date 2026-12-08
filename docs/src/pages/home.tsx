@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { Link } from "react-router";
 import { list } from "bombaclart.js";
 import { AnimatedShinyText } from "@/components/vendor/animated-shiny-text";
@@ -49,10 +49,12 @@ function Announcement() {
 
 export function HomePage() {
   const { play, sounds, analyser, active } = usePlayer();
+  const [keysOn, setKeysOn] = useState(true);
 
   useEffect(() => {
+    if (!keysOn) return;
     const onKey = (event: KeyboardEvent) => {
-      if (event.metaKey || event.ctrlKey || event.altKey) return;
+      if (event.repeat || event.metaKey || event.ctrlKey || event.altKey) return;
       const target = event.target;
       if (
         target instanceof HTMLElement &&
@@ -69,7 +71,7 @@ export function HomePage() {
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [play, sounds]);
+  }, [keysOn, play, sounds]);
 
   const favourites = sounds.slice(0, 8);
 
@@ -139,6 +141,16 @@ export function HomePage() {
           ))}
         </Marquee>
       </section>
+      <div className="mx-auto flex w-full max-w-6xl justify-end px-4">
+        <button
+          type="button"
+          aria-pressed={keysOn}
+          className="text-sm text-muted-foreground underline-offset-4 hover:underline"
+          onClick={() => setKeysOn((value) => !value)}
+        >
+          {keysOn ? "Turn off number keys" : "Turn on number keys"}
+        </button>
+      </div>
       <Soundboard />
       <FeatureBento />
       <section className="mx-auto flex w-full max-w-6xl flex-col gap-4 px-4 pb-16">

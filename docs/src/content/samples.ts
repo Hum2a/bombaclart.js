@@ -12,13 +12,13 @@ await play(random().id);      // same idea, id in hand
 console.log(list().map((sound) => sound.id));`,
   handle: `import { play } from "bombaclart.js";
 
-const clip = await play("airhorn", { playbackRate: 1.15, loop: 2 });
+const clip = await play("airhorn", { playbackRate: 1.15, loop: true });
 clip.element;                  // HTMLAudioElement in the browser
-await clip.finished;           // resolves on end or stop()
-clip.stop();`,
+clip.stop();                   // ends a looping clip
+await clip.finished;`,
   node: `import { play, soundPath } from "bombaclart.js";
 
-// macOS afplay, Windows powershell, Linux ffplay → mpg123 → paplay → aplay
+// macOS afplay, Windows powershell, Linux ffplay, then mpg123 (mp3) or paplay
 const clip = await play("deep", { volume: 0.5 });
 console.log(soundPath("deep"));
 await clip.finished;`,
@@ -55,7 +55,8 @@ export function PlayClassic() {
   chaos: `import { chaos, bombaclartOnError } from "bombaclart.js";
 
 const run = await chaos({ count: 4, gapMs: 120, volume: 0.7 });
-run.stop();
+await run.finished;
+// run.stop() ends the sequence early
 
 const off = bombaclartOnError({ sound: "disbelief" });
 // later

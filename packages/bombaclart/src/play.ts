@@ -7,10 +7,6 @@ import type { Playback } from "./types.js";
 export type { PlayOptions } from "./options.js";
 export type { Playback } from "./types.js";
 
-function isOptions(value: SoundId | PlayOptions | undefined): value is PlayOptions | undefined {
-  return typeof value !== "string";
-}
-
 /**
  * Play a clip.
  *
@@ -24,9 +20,9 @@ export async function play(
   idOrOptions?: SoundId | PlayOptions,
   maybeOptions?: PlayOptions,
 ): Promise<Playback> {
-  const id = isOptions(idOrOptions) ? undefined : idOrOptions;
-  const options = isOptions(idOrOptions) ? idOrOptions : maybeOptions;
-  const sound = id ? get(id) : random();
+  const id = typeof idOrOptions === "string" ? idOrOptions : undefined;
+  const options = typeof idOrOptions === "string" ? maybeOptions : idOrOptions;
+  const sound = id === undefined ? random() : get(id);
   const normalized = normalizeOptions(options);
   const format: AudioFormat = normalized.format;
   const url = soundUrl(sound.id, format);

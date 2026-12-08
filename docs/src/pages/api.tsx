@@ -6,7 +6,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 const rows = [
   ["play(id?, options?)", "Starts a clip. Omit the id for a random one. Resolves when playback has started."],
   ["Playback.stop()", "Stops the clip or the chaos run. Safe to call twice."],
-  ["Playback.finished", "Promise that resolves when playback ends or is stopped."],
+  ["Playback.finished", "Resolves when playback ends or stop() is called. Rejects when the player fails."],
   ["Playback.element", "The HTMLAudioElement in browsers. Undefined in Node."],
   ["random()", "Returns one Sound. Does not play it."],
   ["list() / get(id) / sounds", "Metadata: description, durationMs, voice, loudness, file names, and URLs."],
@@ -16,7 +16,7 @@ const rows = [
   ["chaos({ count, gapMs, ... })", "Plays a short run of random clips. Default count is 6."],
   [
     "bombaclartOnError()",
-    "Plays disbelief on the next uncaught error, then unsubscribes with the return value.",
+    "Plays disbelief on the next uncaught error. In Node the process still exits 1 after that clip. Call the returned function to remove the listeners.",
   ],
 ];
 
@@ -51,8 +51,9 @@ export function ApiPage() {
         <code>"ogg"</code>. Pass an <code>AbortSignal</code> as <code>signal</code> to cancel.
       </p>
       <p className="text-muted-foreground">
-        Browser playback uses the audio element, so rate and loop are exact. On Linux, ffplay honours rate;
-        mpg123, paplay, and aplay play at normal speed if they are the only player installed.
+        Browser playback uses the audio element, so rate and loop are exact. On Linux, ffplay honours rate and
+        both formats. mpg123 plays mp3 only, and ignores playbackRate. paplay plays either format when
+        PulseAudio can decode it, and also ignores playbackRate. aplay only reads WAV, so it is not used.
       </p>
       <CodeBlock code={samples.handle} lang="ts" title="handle" />
       <CodeBlock code={samples.chaos} lang="ts" title="chaos and errors" />
