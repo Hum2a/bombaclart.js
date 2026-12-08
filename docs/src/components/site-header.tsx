@@ -37,7 +37,7 @@ export function SiteHeader() {
         icon: <Volume2 />,
         keywords: "home play",
         onSelect: () => navigate("/"),
-        preview: { description: "The hero soundboard. Eighteen clips, one visualiser." },
+        preview: { description: "The hero soundboard. Thirty clips, one visualiser." },
       },
       ...docLinks.map((link) => ({
         id: link.href,

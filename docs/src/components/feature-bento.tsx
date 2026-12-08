@@ -157,7 +157,7 @@ export function FeatureBento() {
             </div>
             <h3 className="font-heading text-xl">Typed ids</h3>
             <p className="text-sm text-muted-foreground">
-              Eighteen literal sound names. Autocomplete does the remembering.
+              Thirty literal sound names. Autocomplete does the remembering.
             </p>
           </motion.div>
           <motion.div
