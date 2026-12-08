@@ -29,6 +29,18 @@ clips=[
  ('chipmunk','trim/classic_puck.wav','rubberband=pitch=1.75:formant=shifted','Chipmunk: pitched way up.','am_puck'),
  ('echo','trim/classic_michael.wav','ECHO','Stadium announcer: big reverb and echo tail.','am_michael'),
  ('airhorn','trim/classic_puck.wav','AIRHORN','Synthesized airhorn blasts followed by a bombaclart.','am_puck'),
+ ('bright','trim/bright_bella.wav','','Bright, upbeat bombaclart.','af_bella'),
+ ('soft','trim/soft_nicole.wav','','Soft, gentle bombaclart.','af_nicole'),
+ ('stern','trim/stern_sarah.wav','','Stern, measured bombaclart.','af_sarah'),
+ ('melodic','trim/melodic_aoede.wav','','Melodic, sing-song bombaclart.','af_aoede'),
+ ('smooth','trim/smooth_kore.wav','','Smooth, laid-back bombaclart.','af_kore'),
+ ('calm','trim/calm_echo.wav','','Calm, even bombaclart.','am_echo'),
+ ('gravelly','trim/gravelly_fenrir.wav','','Gravelly, rough-edged bombaclart.','am_fenrir'),
+ ('cheeky','trim/cheeky_adam.wav','','Playful, cheeky bombaclart.','am_adam'),
+ ('posh','trim/posh_emma.wav','','Posh British bombaclart.','bf_emma'),
+ ('soft-uk','trim/softuk_isabella.wav','','Soft British bombaclart.','bf_isabella'),
+ ('proper','trim/proper_george.wav','','Deep, proper British bombaclart.','bm_george'),
+ ('storyteller','trim/storyteller_lewis.wav','','Warm, storyteller British bombaclart.','bm_lewis'),
 ]
 manifest=[]
 for cid,src,fx,desc,voice in clips:
