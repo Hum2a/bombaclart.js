@@ -1,0 +1,58 @@
+name: Deploy docs
+
+# Deploy the docs site (docs/, Vite + React) to Cloudflare Workers Static
+# Assets on every push to main, at bombaclart.humza.website.
+#
+# Setup (one time, in GitHub: Settings → Secrets and variables → Actions):
+#   CLOUDFLARE_API_TOKEN  — API token with Workers Scripts:Edit and
+#                            Account:Cloudflare Workers:Edit permissions
+#                            (create at https://dash.cloudflare.com/profile/api-tokens)
+#   CLOUDFLARE_ACCOUNT_ID — your Cloudflare account ID
+#                            (dash.cloudflare.com → Account Home → right-hand sidebar)
+#
+# Until those two secrets are set, this workflow fails at the
+# "Check Cloudflare credentials" step with a message saying so — that is
+# expected, and nothing is deployed. The deploy itself uses
+# docs/wrangler.jsonc (Worker name "bombaclart", custom domain
+# bombaclart.humza.website), so no extra config lives here.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "docs/**"
+      - "packages/bombaclart/**"
+      - "package.json"
+      - "package-lock.json"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check Cloudflare credentials
+        if: ${{ secrets.CLOUDFLARE_API_TOKEN == '' || secrets.CLOUDFLARE_ACCOUNT_ID == '' }}
+        run: |
+          echo "::error::Cloudflare deploy secrets are not set. Add CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID in GitHub Settings → Secrets and variables → Actions, then re-run this workflow."
+          exit 1
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+      - run: npm run docs:build
+
+      - name: Deploy to Cloudflare Workers
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: docs
+          command: deploy
