@@ -32,7 +32,7 @@ export function normalizeOptions(options: PlayOptions | undefined): NormalizedPl
     throw new BombaclartError("playbackRate must be a finite number from 0.25 to 4.", "INVALID_OPTION");
   }
 
-  let loop: number | true = 1;
+  let loop: number | true;
   if (options?.loop === true) {
     loop = true;
   } else if (options?.loop === false || options?.loop == null) {

@@ -11,8 +11,12 @@ jobs:
     permissions:
       contents: read
     strategy:
+      # Vitest 5 and tsup 9 do not run on Node 18 or 20. ESLint 10 does
+      # support Node 20.19+. Node 22 and 24 are lines the full toolchain
+      # accepts. The published package still declares engines ">=18"; the
+      # runtime job smoke-tests that range.
       matrix:
-        node: [18, 20]
+        node: [22, 24]
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -41,3 +45,42 @@ jobs:
       - run: npm run build
       - run: npm run docs:build
       - run: npm pack --dry-run -w bombaclart.js
+
+  runtime:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    strategy:
+      matrix:
+        node: [18, 20]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build -w bombaclart.js
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ matrix.node }}
+      - name: Smoke-test the built package
+        working-directory: packages/bombaclart
+        run: |
+          node dist/cli.js --version
+          node dist/cli.js --list > /tmp/bombaclart-list.txt
+          grep -q classic /tmp/bombaclart-list.txt
+          node --input-type=module <<'EOF'
+          import { createRequire } from "node:module";
+          import { get, list } from "./dist/index.js";
+
+          const sounds = list();
+          if (sounds.length !== 30) {
+            console.error(`expected 30 sounds, got ${sounds.length}`);
+            process.exit(1);
+          }
+          get("classic");
+
+          const require = createRequire(import.meta.url);
+          if (require("./dist/index.cjs").list().length !== 30) process.exit(1);
+          EOF
