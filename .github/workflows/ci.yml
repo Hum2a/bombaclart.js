@@ -68,7 +68,8 @@ jobs:
         working-directory: packages/bombaclart
         run: |
           node dist/cli.js --version
-          node dist/cli.js --list | grep -q classic
+          node dist/cli.js --list > /tmp/bombaclart-list.txt
+          grep -q classic /tmp/bombaclart-list.txt
           node --input-type=module <<'EOF'
           import { createRequire } from "node:module";
           import { get, list } from "./dist/index.js";
