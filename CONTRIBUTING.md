@@ -13,7 +13,7 @@ By contributing, you agree that your work is licensed under the [MIT licence](./
 
 ## Set up
 
-Node 18 or newer, and npm. From a fresh clone:
+Node 22.22 or later on the 22 line, Node 24.11 or later on the 24 line, or Node 26 or later, and npm. ESLint 10, Vitest 5, and tsup 9 do not run on Node 18 or 20. The published library still supports Node 18. From a fresh clone:
 
 ```bash
 npm ci
