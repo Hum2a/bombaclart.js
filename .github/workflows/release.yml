@@ -49,8 +49,10 @@ jobs:
     steps:
       - name: Require the main branch
         if: github.ref != 'refs/heads/main'
+        env:
+          REF: ${{ github.ref }}
         run: |
-          echo "::error::Run this workflow from main. Refusing ${{ github.ref }}."
+          printf '%s\n' "::error::Run this workflow from main. Refusing ${REF//$'\n'/ }."
           exit 1
 
       - uses: actions/checkout@v7
