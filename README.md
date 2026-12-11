@@ -40,6 +40,7 @@ Play them all at [bombaclart.humza.website](https://bombaclart.humza.website).
 - [Sounds](#sounds)
 - [FAQ](#faq)
 - [Contributing](#contributing)
+- [Releasing](#releasing)
 - [Credits](#credits)
 
 ## Features
@@ -295,13 +296,19 @@ The code and the audio are MIT. The sounds are short synthetic clips, and the wo
 `npx bombaclart.js` matches the package name. `bombaclart` is the shorter command on `PATH` after a local or global install.
 
 **How does a new version get published?**
-Not from this README, and not with an `NPM_TOKEN`. The steps, and the trusted-publisher settings that are still missing, are in [docs/RELEASING.md](./docs/RELEASING.md).
+From the Actions tab. See [Releasing](#releasing).
 
 ## Contributing
 
 Bugs, ideas, and requests for a new delivery all have forms. Read [CONTRIBUTING.md](./CONTRIBUTING.md) before you open a pull request. The short version: `npm ci`, then `npm test`, `npm run lint`, and `npm run typecheck`.
 
 Be decent to people. That is the whole of [CODE_OF_CONDUCT.md](./CODE_OF_CONDUCT.md). Vulnerability reports go through [SECURITY.md](./SECURITY.md), not a public issue.
+
+## Releasing
+
+Humza publishes from GitHub. Open the Actions tab, choose **Release**, run it on `main`, and pick the bump: `patch` (the default), `minor`, or `major`. The workflow bumps `bombaclart.js`, runs the build, lint, tests, and typecheck, publishes that version to npm, pushes the version commit and `vX.Y.Z` tag to `main`, and opens a GitHub Release with generated notes. Set `dry_run` to walk through the same steps without publishing or pushing.
+
+One-time setup on [npmjs.com](https://www.npmjs.com/package/bombaclart.js/access): package **Settings → Trusted publisher → GitHub Actions**. Organization or user `Hum2a`, repository `bombaclart.js`, workflow filename `release.yml`. Leave the environment name empty, and allow direct `npm publish`. The longer checklist is [docs/RELEASING.md](./docs/RELEASING.md).
 
 ## Credits
 
