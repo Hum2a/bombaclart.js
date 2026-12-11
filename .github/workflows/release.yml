@@ -1,54 +1,161 @@
 name: Release
 
-# Publish bombaclart.js when a GitHub Release is published.
+# Cut and publish bombaclart.js from the Actions tab.
 #
-# 1.0.0 was published by hand on 2026-12-08. Trusted publishing is not
-# configured yet, so the next release fails at `npm publish` until it is.
-# On npmjs.com open bombaclart.js → Settings → Trusted Publisher → GitHub Actions:
+# Trusted publishing (one time, on npmjs.com, package Settings → Trusted
+# publisher → GitHub Actions):
 #   Organization or user: Hum2a
 #   Repository: bombaclart.js
 #   Workflow filename: release.yml
 #   Environment name: (leave empty; this job sets none)
 #   Allowed actions: direct `npm publish` (this file does not call `npm stage publish`)
 #
-# This job authenticates with OIDC (id-token: write) and publishes with
-# provenance. Do not add an NPM_TOKEN. The full sequence, including the
-# version bump this workflow does not do for you, is docs/RELEASING.md.
+# This job authenticates with OIDC (`id-token: write`) and publishes with
+# provenance. If the repository secret NPM_TOKEN is set, it is passed as
+# NODE_AUTH_TOKEN and npm uses that instead. Leave the secret unset to use
+# trusted publishing.
+#
+# The workflow creates the GitHub Release itself. It does not listen for
+# `release` events, so that Release cannot start a second publish. A Release
+# created with the default GITHUB_TOKEN also does not trigger workflows.
 
 on:
-  release:
-    types: [published]
+  workflow_dispatch:
+    inputs:
+      bump:
+        description: Semver bump applied to bombaclart.js
+        type: choice
+        options:
+          - patch
+          - minor
+          - major
+        default: patch
+      dry_run:
+        description: Run checks and the version bump, then skip npm publish, the push, and the GitHub Release
+        type: boolean
+        default: false
 
 permissions:
   id-token: write
-  contents: read
+  contents: write
+
+concurrency:
+  group: npm-release-${{ github.repository }}
+  cancel-in-progress: false
 
 jobs:
   publish:
     runs-on: ubuntu-latest
     steps:
+      - name: Require the main branch
+        if: github.ref != 'refs/heads/main'
+        run: |
+          echo "::error::Run this workflow from main. Refusing ${{ github.ref }}."
+          exit 1
+
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          ref: main
+
       - uses: actions/setup-node@v7
         with:
           node-version: 22
           registry-url: https://registry.npmjs.org
           cache: npm
+
       - run: npm ci
-      # Node 22 ships npm 10. Trusted publishing (OIDC provenance) needs npm 11.5.1 or newer.
+      # Node 22 ships npm 10. Trusted publishing needs npm 11.5.1 or newer.
       - run: npm install -g npm@^11.5.1
+      - name: Confirm npm is new enough for trusted publishing
+        run: |
+          set -euo pipefail
+          version="$(npm --version)"
+          echo "npm ${version}"
+          node -e 'const [maj, min, pat] = process.argv[1].split(".").map(Number); if (maj < 11 || (maj === 11 && (min < 5 || (min === 5 && pat < 1)))) { console.error("npm >= 11.5.1 is required, found " + process.argv[1]); process.exit(1); }' "$version"
+
+      - run: npm run build
       - run: npm run lint
       - run: npm test
       - run: npm run typecheck
-      # A GitHub Release for a version that is already on npm should not fail the job.
-      - name: Publish to npm when this version is new
-        working-directory: packages/bombaclart
-        shell: bash
+
+      - name: Refuse a dirty working tree
         run: |
           set -euo pipefail
-          version="$(node -p "require('./package.json').version")"
-          published="$(npm view "bombaclart.js@${version}" version 2>/dev/null || true)"
-          if [ "$published" = "$version" ]; then
-            echo "bombaclart.js@${version} is already on npm. Skipping publish."
-            exit 0
+          dirty="$(git status --porcelain)"
+          if [ -n "$dirty" ]; then
+            echo "::error::Working tree is dirty after install, build, and checks. Refusing to bump."
+            printf '%s\n' "$dirty"
+            exit 1
+          fi
+
+      - name: Bump the package version
+        id: bump
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          npm version "${{ inputs.bump }}" -w bombaclart.js --no-git-tag-version
+          version="$(node -p "require('./packages/bombaclart/package.json').version")"
+          echo "version=${version}" >> "$GITHUB_OUTPUT"
+          echo "Next version is bombaclart.js@${version}"
+
+          if git rev-parse -q --verify "refs/tags/v${version}" >/dev/null; then
+            echo "::error::Tag v${version} already exists. Refusing to publish."
+            exit 1
+          fi
+
+          set +e
+          view_out="$(npm view "bombaclart.js@${version}" version 2>&1)"
+          status=$?
+          set -e
+          if [ "$status" -eq 0 ]; then
+            echo "::error::bombaclart.js@${version} is already on npm. Refusing to publish."
+            exit 1
+          fi
+          if ! printf '%s\n' "$view_out" | grep -q 'E404'; then
+            echo "::error::Could not confirm that bombaclart.js@${version} is absent from npm. Refusing to publish."
+            printf '%s\n' "$view_out"
+            exit 1
+          fi
+
+          git add packages/bombaclart/package.json package-lock.json
+          git commit -m "v${version}"
+          git tag -a "v${version}" -m "v${version}"
+
+      - name: Publish to npm
+        if: inputs.dry_run == false
+        working-directory: packages/bombaclart
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          set -euo pipefail
+          if [ -z "${NODE_AUTH_TOKEN:-}" ]; then
+            unset NODE_AUTH_TOKEN
           fi
           npm publish --access public --provenance
+
+      - name: Push the version commit and tag
+        if: inputs.dry_run == false
+        run: |
+          set -euo pipefail
+          git push origin HEAD:main
+          git push origin "v${{ steps.bump.outputs.version }}"
+
+      - name: Create the GitHub Release
+        if: inputs.dry_run == false
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh release create "v${{ steps.bump.outputs.version }}" \
+            --repo "${{ github.repository }}" \
+            --target main \
+            --generate-notes \
+            --title "v${{ steps.bump.outputs.version }}"
+
+      - name: Dry run stopped before publish
+        if: inputs.dry_run
+        run: |
+          echo "Dry run: bombaclart.js@${{ steps.bump.outputs.version }} was bumped in this job only. Nothing was published or pushed."

@@ -1,8 +1,8 @@
 # Releasing bombaclart.js
 
-Publishing is a GitHub Release. [`.github/workflows/release.yml`](../.github/workflows/release.yml) checks out the tagged commit, installs dependencies, upgrades npm, runs lint, tests, and the typecheck, then runs `npm publish --access public --provenance` in `packages/bombaclart`.
+Publishing is the **Release** workflow, run by hand from the Actions tab. [`.github/workflows/release.yml`](../.github/workflows/release.yml) checks out `main` with full history, installs dependencies, upgrades npm, runs the build, lint, tests, and the typecheck, bumps `packages/bombaclart/package.json`, then runs `npm publish --access public --provenance`. It pushes that commit and a `vX.Y.Z` tag to `main`, and opens a GitHub Release with generated notes.
 
-The workflow does not bump the version. It publishes whatever `packages/bombaclart/package.json` says on that commit. Publishing `1.0.0` again fails, because that version is already on the registry.
+The workflow does not listen for `release` events. Creating the GitHub Release cannot start a second publish. Publishing a version that is already on npm fails the job.
 
 ## What is already true
 
@@ -37,7 +37,7 @@ Do not type a path. The filename is `release.yml`, not `.github/workflows/releas
 
 The workflow already has what GitHub must mint:
 
-- `permissions: id-token: write` and `contents: read`
+- `permissions: id-token: write` and `contents: write` (the write scope is what lets the job push the version commit, the tag, and the GitHub Release)
 - `runs-on: ubuntu-latest` (a GitHub-hosted runner; self-hosted runners cannot use trusted publishing)
 - `npm install -g npm@^11.5.1` before publish (trusted publishing needs npm 11.5.1 or newer; Node 22's bundled npm is too old)
 - `registry-url: https://registry.npmjs.org` on `actions/setup-node`
@@ -47,7 +47,7 @@ The workflow already has what GitHub must mint:
 
 Provenance is attached because the publish runs with `--provenance` on a GitHub-hosted runner. With trusted publishing, npm also records provenance from the OIDC token. Keep the flag.
 
-There is nothing to store in GitHub Actions secrets for publish. If someone adds `NPM_TOKEN`, remove it. The workflow will not read it.
+Trusted publishing needs no secret. If the repository secret `NPM_TOKEN` is set, the workflow passes it as `NODE_AUTH_TOKEN` and npm uses the token instead of OIDC. Leave it unset.
 
 ## GitHub settings that have to match
 
@@ -93,19 +93,15 @@ Then Actions → Deploy docs → Run workflow, branch `main`. That workflow only
 
 ## Cutting a release
 
-1. On `main`, bump `version` in `packages/bombaclart/package.json`. The twelve unpublished clips want a minor bump (`1.1.0`) if you are only adding ids. A breaking change to `play()` would be `2.0.0`. Do not republish `1.0.0`.
-2. Move the notes in [CHANGELOG.md](../CHANGELOG.md) from `Unreleased` to that version, with the date.
-3. Update the root README and `packages/bombaclart/README.md` so the "1.0.0" column matches the tarball you are about to publish. After 1.1.0, every current id is in the package.
-4. `npm test`, `npm run lint`, `npm run typecheck`, `npm run build -w bombaclart.js`.
-5. Merge to `main`.
-6. On GitHub: Releases → Draft a new release.
-   - Choose a tag. Create `v1.1.0` (or whatever the version is) on `main`. The tag is not what npm reads. The version field is. Keep them the same so the changelog links make sense.
-   - There is no `v1.0.0` tag today. The publish of 1.0.0 happened while `a0c30c5` was HEAD (18 clips, `version` already `1.0.0`). Optional, and separate from the next release: tag that commit `v1.0.0` so the old version has a git name. Do not point `v1.0.0` at current `main`. Current `main` has thirty clips.
-   - Title: `v1.1.0`
-   - Description: the changelog section for that version.
-   - Publish the release. That is the `release: types: [published]` event. A draft does not publish to npm.
-7. Watch the Release workflow. A green run means the version is on the registry with provenance. Then `npm view bombaclart.js version dist-tags`.
+1. Move the notes in [CHANGELOG.md](../CHANGELOG.md) from `Unreleased` to the version you are about to cut, with the date, and merge that to `main` first if you want those notes in the commit the workflow tags. The workflow itself only bumps `packages/bombaclart/package.json` (and the lockfile). It does not edit the changelog or the README sound table.
+2. The twelve unpublished clips want a **minor** bump (`1.1.0`) if you are only adding ids. A breaking change to `play()` is **major**. A fix with no new ids is **patch**. Do not republish `1.0.0`.
+3. On GitHub: Actions → Release → Run workflow, branch `main`.
+   - **bump:** `patch`, `minor`, or `major`. Default is `patch`.
+   - **dry_run:** leave it off to publish. Turn it on to run the checks and the bump inside the job and then stop. A dry run does not publish, push, or open a Release.
+4. Watch the run. A green run means the new version is on the registry with provenance, `main` has the version commit, and a GitHub Release exists for `vX.Y.Z`. Then `npm view bombaclart.js version dist-tags`.
 
-`prepublishOnly` runs `tsup` inside the package, so the tarball contains `dist/` even though the release job does not call `npm run build` itself. The lint and test steps run first, against the source.
+There is no `v1.0.0` tag today. The publish of 1.0.0 happened while `a0c30c5` was HEAD (18 clips, `version` already `1.0.0`). Optional, and separate from the next release: tag that commit `v1.0.0` so the old version has a git name. Do not point `v1.0.0` at current `main`. Current `main` has thirty clips. Do not draft a GitHub Release by hand to publish. This workflow no longer runs on that event.
+
+The release job runs `npm run build` before lint, test, and typecheck. `prepublishOnly` runs `tsup` again inside the package, so the tarball contains `dist/`.
 
 If publish fails with `ENEEDAUTH` or "Unable to authenticate", the trusted publisher fields do not match this file. Check the filename, including `.yml`, the empty environment name, and that direct `npm publish` is allowed. All of those fields are case-sensitive.
