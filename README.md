@@ -5,7 +5,7 @@
 # bombaclart.js
 
 <p align="center">
-  Thirty bombaclart noises. Typed, zero dependencies, and ready for a button, a stack trace, or a terminal.
+  Thirty-one bombaclart noises. Typed, zero dependencies, and ready for a button, a stack trace, or a terminal.
 </p>
 
 <p align="center">
@@ -18,11 +18,11 @@
 </p>
 
 <p align="center">
-  <a href="https://bombaclart.humza.website"><img src=".github/docs-home.png" alt="Docs homepage: bombaclart.js, a play button, a count of 30 clips, and the soundboard." width="820" /></a>
+  <a href="https://bombaclart.humza.website"><img src=".github/docs-home.png" alt="Docs homepage: bombaclart.js, a play button, a count of 31 clips, and the soundboard." width="820" /></a>
 </p>
 
 <p align="center">
-  <em>The docs app in this repository. The live site still shows the 1.0.0 board (18 clips) until <a href="./.github/workflows/deploy.yml">Deploy docs</a> runs from current <code>main</code>.</em>
+  <em>The docs app in this repository, deployed to <a href="https://bombaclart.humza.website">bombaclart.humza.website</a> by the <a href="./.github/workflows/deploy.yml">Deploy docs</a> workflow.</em>
 </p>
 
 The clips are original [Kokoro-82M](https://github.com/hexgrad/kokoro) speech (Apache-2.0), loudness-normalised, and shipped under the MIT licence. Nothing here is a ripped meme. The word is a Jamaican patois expletive; the credits file is the place to decide if it belongs in your product. See [CREDITS.md](./packages/bombaclart/CREDITS.md).
@@ -45,7 +45,7 @@ Play them all at [bombaclart.humza.website](https://bombaclart.humza.website).
 
 ## Features
 
-- **Thirty typed ids.** `SOUND_IDS` is a const tuple, so a typo is a type error. `isSoundId` is the runtime guard.
+- **Thirty-one typed ids.** `SOUND_IDS` is a const tuple, so a typo is a type error. `isSoundId` is the runtime guard.
 - **One `play()` for three runtimes.** Browser `HTMLAudioElement`, Node OS player, and a CLI (`bombaclart` / `npx bombaclart.js`).
 - **Zero runtime dependencies.** React is an optional peer, and only if you import `bombaclart.js/react`.
 - **ESM and CJS**, plus a browser build. Node 18 or newer.
@@ -63,7 +63,7 @@ yarn add bombaclart.js
 bun add bombaclart.js
 ```
 
-Node 18 or newer. The package on npm today is **1.0.0**, and that tarball has the first **eighteen** clips (`classic` through `airhorn`). This repository also contains twelve more (`bright` through `storyteller`). They are in the source tree. They are not in `bombaclart.js@1.0.0`. Installing from the registry gives you 1.0.0 until the next release. See [Sounds](#sounds) and [docs/RELEASING.md](./docs/RELEASING.md).
+Node 18 or newer. The package on npm today is **1.0.1**, with **thirty** clips (`classic` through `storyteller`). This repository also contains one more, the `wallahi` anthem. It is in the source tree and lands on the registry with the next release. See [Sounds](#sounds) and [docs/RELEASING.md](./docs/RELEASING.md).
 
 ## Quick start
 
@@ -237,7 +237,7 @@ More of this lives on the docs site: [getting started](https://bombaclart.humza.
 
 Durations are `durationMs / 1000`, printed the same way as `bombaclart --list` (two decimal places). The **1.0.0** column is what `npm i bombaclart.js` installs today.
 
-| id            | length | 1.0.0 | what you hear                                               |
+| id            | length | 1.0.1 | what you hear                                               |
 | ------------- | ------ | ----- | ----------------------------------------------------------- |
 | `classic`     | 0.84s  | yes   | The standard bombaclart. Clean, punchy, everyday use.       |
 | `classic-uk`  | 1.20s  | yes   | "Bumbo-claat" style read with an English (UK) voice.        |
@@ -257,18 +257,18 @@ Durations are `durationMs / 1000`, printed the same way as `bombaclart --list` (
 | `chipmunk`    | 0.84s  | yes   | Chipmunk: pitched way up.                                   |
 | `echo`        | 2.60s  | yes   | Stadium announcer: big reverb and echo tail.                |
 | `airhorn`     | 2.10s  | yes   | Synthesized airhorn blasts followed by a bombaclart.        |
-| `bright`      | 0.88s  | no    | Bright, upbeat bombaclart.                                  |
-| `soft`        | 1.10s  | no    | Soft, gentle bombaclart.                                    |
-| `stern`       | 0.94s  | no    | Stern, measured bombaclart.                                 |
-| `melodic`     | 0.90s  | no    | Melodic, sing-song bombaclart.                              |
-| `smooth`      | 0.88s  | no    | Smooth, laid-back bombaclart.                               |
-| `calm`        | 1.29s  | no    | Calm, even bombaclart.                                      |
-| `gravelly`    | 0.85s  | no    | Gravelly, rough-edged bombaclart.                           |
-| `cheeky`      | 0.93s  | no    | Playful, cheeky bombaclart.                                 |
-| `posh`        | 1.04s  | no    | Posh British bombaclart.                                    |
-| `soft-uk`     | 1.07s  | no    | Soft British bombaclart.                                    |
-| `proper`      | 1.24s  | no    | Deep, proper British bombaclart.                            |
-| `storyteller` | 1.03s  | no    | Warm, storyteller British bombaclart.                       |
+| `bright`      | 0.88s  | yes   | Bright, upbeat bombaclart.                                  |
+| `soft`        | 1.10s  | yes   | Soft, gentle bombaclart.                                    |
+| `stern`       | 0.94s  | yes   | Stern, measured bombaclart.                                 |
+| `melodic`     | 0.90s  | yes   | Melodic, sing-song bombaclart.                              |
+| `smooth`      | 0.88s  | yes   | Smooth, laid-back bombaclart.                               |
+| `calm`        | 1.29s  | yes   | Calm, even bombaclart.                                      |
+| `gravelly`    | 0.85s  | yes   | Gravelly, rough-edged bombaclart.                           |
+| `cheeky`      | 0.93s  | yes   | Playful, cheeky bombaclart.                                 |
+| `posh`        | 1.04s  | yes   | Posh British bombaclart.                                    |
+| `soft-uk`     | 1.07s  | yes   | Soft British bombaclart.                                    |
+| `proper`      | 1.24s  | yes   | Deep, proper British bombaclart.                            |
+| `storyteller` | 1.03s  | yes   | Warm, storyteller British bombaclart.                       |
 
 `soft` is the loudness exception, at −16.5 LUFS. The others sit at about −16 LUFS integrated, true peak at or below −1 dBTP.
 
@@ -284,10 +284,10 @@ No. Call `play()` from a click or a key handler. If autoplay is blocked, the pro
 In the browser, on `afplay`, on `ffplay`, and in the PowerShell player, yes. `mpg123` and `paplay` ignore it.
 
 **Which ids can I import from the registry today?**
-The eighteen marked yes in the table. `get("bright")` throws `UNKNOWN_SOUND` on 1.0.0. It works in this repository.
+The thirty marked yes in the table. `get("wallahi")` throws `UNKNOWN_SOUND` on 1.0.1. It works in this repository and arrives with the next release.
 
-**Why does the website still say eighteen?**
-[bombaclart.humza.website](https://bombaclart.humza.website) is still serving the build from before the extra twelve clips. Current `main` says thirty. Redeploy with the [Deploy docs](./.github/workflows/deploy.yml) workflow. This pull request does not deploy it.
+**How does the website update?**
+[bombaclart.humza.website](https://bombaclart.humza.website) deploys from `main` with the [Deploy docs](./.github/workflows/deploy.yml) workflow.
 
 **Can I ship this in a real app?**
 The code and the audio are MIT. The sounds are short synthetic clips, and the word is rude. Read [CREDITS.md](./packages/bombaclart/CREDITS.md) before you drop one into a product people did not ask for.

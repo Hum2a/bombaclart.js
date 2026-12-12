@@ -30,6 +30,7 @@ export const SOUND_IDS = [
   "soft-uk",
   "proper",
   "storyteller",
+  "wallahi",
 ] as const;
 
 export type SoundId = (typeof SOUND_IDS)[number];
