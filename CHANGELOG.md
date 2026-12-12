@@ -8,11 +8,11 @@ Dates are the publish date on the npm registry.
 
 ## [Unreleased]
 
-In this repository, not in the `1.0.0` tarball.
+In this repository, not yet on the registry (latest there is `1.0.1`, thirty clips).
 
 ### Added
 
-- Twelve clips: `bright`, `soft`, `stern`, `melodic`, `smooth`, `calm`, `gravelly`, `cheeky`, `posh`, `soft-uk`, `proper`, `storyteller`. Same `play()` API. `SOUND_IDS` is now thirty names.
+- `wallahi`: the anthem. An original synthetic dancehall loop (100 BPM, two bars, composed and synthesized in code) with a Kokoro voice chanting "bombaclart, wallahi" over it. Loops cleanly. Same `play()` API. `SOUND_IDS` is now thirty-one names.
 
 ## [1.0.0] - 2026-12-08
 

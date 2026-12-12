@@ -5,7 +5,7 @@
 [![license](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
 [![CI](https://github.com/Hum2a/bombaclart.js/actions/workflows/ci.yml/badge.svg)](https://github.com/Hum2a/bombaclart.js/actions/workflows/ci.yml)
 
-Thirty bombaclart noises, as a typed sound library. Zero runtime dependencies. ESM and CJS, a CLI, and an optional React hook.
+Thirty-one bombaclart noises, as a typed sound library. Zero runtime dependencies. ESM and CJS, a CLI, and an optional React hook.
 
 The clips are original [Kokoro-82M](https://github.com/hexgrad/kokoro) speech (Apache-2.0), loudness-normalised and shipped under the MIT licence. Nothing here is a ripped meme. See [CREDITS.md](./CREDITS.md).
 
@@ -22,7 +22,7 @@ bun add bombaclart.js
 
 Node 18 or newer. React is an optional peer, and only if you import `bombaclart.js/react`.
 
-**What you get from the registry today is 1.0.0, which has eighteen clips** (`classic` through `airhorn`). The other twelve in the table below are in this repository and are not in that tarball. `get("bright")` throws `UNKNOWN_SOUND` on 1.0.0.
+**What you get from the registry today is 1.0.1, which has thirty clips** (`classic` through `storyteller`). The `wallahi` anthem in the table below is in this repository and lands on the registry with the next release. `get("wallahi")` throws `UNKNOWN_SOUND` on 1.0.1.
 
 ## Browser
 
@@ -108,7 +108,7 @@ Error codes: `UNKNOWN_SOUND`, `INVALID_OPTION`, `NO_PLAYER`, `PLAYBACK_FAILED`.
 
 Lengths match `bombaclart --list`. The 1.0.0 column is the published tarball.
 
-| id            | length | 1.0.0 | what you hear                                               |
+| id            | length | 1.0.1 | what you hear                                               |
 | ------------- | ------ | ----- | ----------------------------------------------------------- |
 | `classic`     | 0.84s  | yes   | The standard bombaclart. Clean, punchy, everyday use.       |
 | `classic-uk`  | 1.20s  | yes   | "Bumbo-claat" style read with an English (UK) voice.        |
@@ -128,18 +128,18 @@ Lengths match `bombaclart --list`. The 1.0.0 column is the published tarball.
 | `chipmunk`    | 0.84s  | yes   | Chipmunk: pitched way up.                                   |
 | `echo`        | 2.60s  | yes   | Stadium announcer: big reverb and echo tail.                |
 | `airhorn`     | 2.10s  | yes   | Synthesized airhorn blasts followed by a bombaclart.        |
-| `bright`      | 0.88s  | no    | Bright, upbeat bombaclart.                                  |
-| `soft`        | 1.10s  | no    | Soft, gentle bombaclart.                                    |
-| `stern`       | 0.94s  | no    | Stern, measured bombaclart.                                 |
-| `melodic`     | 0.90s  | no    | Melodic, sing-song bombaclart.                              |
-| `smooth`      | 0.88s  | no    | Smooth, laid-back bombaclart.                               |
-| `calm`        | 1.29s  | no    | Calm, even bombaclart.                                      |
-| `gravelly`    | 0.85s  | no    | Gravelly, rough-edged bombaclart.                           |
-| `cheeky`      | 0.93s  | no    | Playful, cheeky bombaclart.                                 |
-| `posh`        | 1.04s  | no    | Posh British bombaclart.                                    |
-| `soft-uk`     | 1.07s  | no    | Soft British bombaclart.                                    |
-| `proper`      | 1.24s  | no    | Deep, proper British bombaclart.                            |
-| `storyteller` | 1.03s  | no    | Warm, storyteller British bombaclart.                       |
+| `bright`      | 0.88s  | yes   | Bright, upbeat bombaclart.                                  |
+| `soft`        | 1.10s  | yes   | Soft, gentle bombaclart.                                    |
+| `stern`       | 0.94s  | yes   | Stern, measured bombaclart.                                 |
+| `melodic`     | 0.90s  | yes   | Melodic, sing-song bombaclart.                              |
+| `smooth`      | 0.88s  | yes   | Smooth, laid-back bombaclart.                               |
+| `calm`        | 1.29s  | yes   | Calm, even bombaclart.                                      |
+| `gravelly`    | 0.85s  | yes   | Gravelly, rough-edged bombaclart.                           |
+| `cheeky`      | 0.93s  | yes   | Playful, cheeky bombaclart.                                 |
+| `posh`        | 1.04s  | yes   | Posh British bombaclart.                                    |
+| `soft-uk`     | 1.07s  | yes   | Soft British bombaclart.                                    |
+| `proper`      | 1.24s  | yes   | Deep, proper British bombaclart.                            |
+| `storyteller` | 1.03s  | yes   | Warm, storyteller British bombaclart.                       |
 
 Mono, 44.1 kHz. MP3 is 96 kbps CBR. Ogg is Vorbis q3. Integrated loudness is about −16 LUFS (`soft` is −16.5).
 

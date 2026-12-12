@@ -61,7 +61,7 @@ describe("useBombaclart", () => {
     host.window.Audio = FakeAudio;
 
     const { result } = renderHook(() => useBombaclart({ volume: 0.5 }));
-    expect(result.current.sounds).toHaveLength(30);
+    expect(result.current.sounds).toHaveLength(31);
     expect(result.current.active).toBeNull();
 
     await act(async () => {

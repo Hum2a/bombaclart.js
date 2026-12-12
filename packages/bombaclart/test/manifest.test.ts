@@ -27,7 +27,7 @@ describe("manifest", () => {
   });
 
   it("points at mp3 and ogg files that exist", () => {
-    expect(manifest.sounds.length).toBe(30);
+    expect(manifest.sounds.length).toBe(31);
     for (const sound of manifest.sounds) {
       expect(sound.file).toBe(`sounds/${sound.id}.mp3`);
       expect(sound.ogg).toBe(`sounds/${sound.id}.ogg`);

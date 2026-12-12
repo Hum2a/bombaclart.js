@@ -306,6 +306,16 @@
       "voice": "bm_lewis",
       "loudnessLUFS": -16.0,
       "truePeakDb": -1.3
+    },
+    {
+      "id": "wallahi",
+      "file": "sounds/wallahi.mp3",
+      "ogg": "sounds/wallahi.ogg",
+      "durationMs": 4800,
+      "description": "The anthem: \"bombaclart, wallahi\" chanted over an original dancehall loop. Loops cleanly.",
+      "voice": "am_eric",
+      "loudnessLUFS": -16.0,
+      "truePeakDb": -3.3
     }
   ]
 }

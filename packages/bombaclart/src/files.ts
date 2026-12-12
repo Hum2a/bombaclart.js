@@ -126,6 +126,10 @@ export const FILE_URLS: Record<SoundId, { mp3: string; ogg: string }> = {
     mp3: new URL("../sounds/storyteller.mp3", import.meta.url).href,
     ogg: new URL("../sounds/storyteller.ogg", import.meta.url).href,
   },
+  wallahi: {
+    mp3: new URL("../sounds/wallahi.mp3", import.meta.url).href,
+    ogg: new URL("../sounds/wallahi.ogg", import.meta.url).href,
+  },
 };
 
 /** `file:` URL to a filesystem path, without pulling in `node:url` (so browsers can bundle the module). */
