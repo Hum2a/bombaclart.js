@@ -75,12 +75,27 @@ jobs:
           import { get, list } from "./dist/index.js";
 
           const sounds = list();
-          if (sounds.length !== 30) {
-            console.error(`expected 30 sounds, got ${sounds.length}`);
+          if (sounds.length < 30) {
+            console.error(`expected at least 30 sounds, got ${sounds.length}`);
+            process.exit(1);
+          }
+          if (!sounds.some((sound) => sound.id === "wallahi")) {
+            console.error("expected wallahi in the ESM sound list");
             process.exit(1);
           }
           get("classic");
+          get("wallahi");
 
           const require = createRequire(import.meta.url);
-          if (require("./dist/index.cjs").list().length !== 30) process.exit(1);
+          const cjsSounds = require("./dist/index.cjs").list();
+          if (cjsSounds.length !== sounds.length) {
+            console.error(
+              `CJS list length ${cjsSounds.length} does not match ESM ${sounds.length}`,
+            );
+            process.exit(1);
+          }
+          if (!cjsSounds.some((sound) => sound.id === "wallahi")) {
+            console.error("expected wallahi in the CJS sound list");
+            process.exit(1);
+          }
           EOF
